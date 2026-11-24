@@ -18,7 +18,8 @@ import { LanguageProvider } from './i18n/LanguageContext'
 export default function App() {
   return (
     <LanguageProvider>
-      <div className="min-h-dvh overflow-x-clip">
+      <div className="relative min-h-dvh overflow-x-clip">
+        <div className="geek-atmosphere" aria-hidden />
         <Navbar />
         <main>
           <Hero />

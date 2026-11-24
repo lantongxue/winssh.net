@@ -19,19 +19,32 @@ export interface Crop {
   h: number
 }
 
-const overviewZh: Shot = { src: '/screenshots/overview-zh.webp', width: 3456, height: 2006 }
+// 2026-11 隔离演示数据截图，无敏感信息
+const workspaceZh: Shot = { src: '/screenshots/workspace-zh.webp', width: 3360, height: 1998 }
+const dockerZh: Shot = { src: '/screenshots/docker-zh.webp', width: 3360, height: 1998 }
+const vaultZh: Shot = { src: '/screenshots/vault-zh.webp', width: 2560, height: 1722 }
+
+// 英文界面截图到位后，把对应章节的 en 换成英文截图即可
+const zhEn = (shot: Shot, crop?: Crop): Record<Language, Shot & { crop?: Crop }> => ({
+  zh: { ...shot, crop },
+  en: { ...shot, crop }
+})
 
 export const screenshots: {
   overview: Record<Language, Shot>
   chapters: Partial<Record<ChapterKey, Record<Language, Shot & { crop?: Crop }>>>
 } = {
-  // 英文界面截图到位后替换 en
-  overview: { zh: overviewZh, en: overviewZh },
+  overview: { zh: workspaceZh, en: workspaceZh },
   chapters: {
-    // 资源监控面板位于整张截图的右上区域
-    monitor: {
-      zh: { ...overviewZh, crop: { x: 0.792, y: 0.094, w: 0.208, h: 0.48 } },
-      en: { ...overviewZh, crop: { x: 0.792, y: 0.094, w: 0.208, h: 0.48 } }
-    }
+    // 中央终端区：标签栏 + 工具栏 + 终端 + 会话状态栏
+    terminal: zhEn(workspaceZh, { x: 0.189, y: 0.034, w: 0.556, h: 0.665 }),
+    // 终端下方的双栏 SFTP 面板
+    files: zhEn(workspaceZh, { x: 0.189, y: 0.697, w: 0.556, h: 0.303 }),
+    // 右侧资源监控面板：主机头 + 全部指标卡片
+    monitor: zhEn(workspaceZh, { x: 0.745, y: 0.034, w: 0.224, h: 0.639 }),
+    // Docker 容器详情 + 右栏容器/服务列表（去掉左侧主机栏与最右活动栏）
+    docker: zhEn(dockerZh, { x: 0.189, y: 0.034, w: 0.781, h: 0.966 }),
+    // 保险箱独立窗口，裁掉下方空白
+    vault: zhEn(vaultZh, { x: 0, y: 0, w: 1, h: 0.66 })
   }
 }

@@ -140,13 +140,25 @@ export function Hero() {
           </a>
         </motion.div>
 
-        <motion.div {...enter(0.4)} className="mt-6 flex items-center gap-3 text-xs text-slate-500">
-          <span className="flex items-center gap-2 text-slate-400">
+        <motion.div
+          {...enter(0.4)}
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-mono text-[11px] tracking-wide text-slate-400"
+        >
+          <span className="flex items-center gap-2 text-slate-500">
             <OsIcon platform="windows" className="size-3.5" />
             <OsIcon platform="macos" className="size-3.5" />
             <OsIcon platform="linux" className="size-3.5" />
           </span>
-          <span>{t.hero.meta}</span>
+          <span className="text-slate-600">│</span>
+          <span>Rust</span>
+          <span className="text-slate-600">·</span>
+          <span>GPUI</span>
+          <span className="text-slate-600">·</span>
+          <span className="text-neon">120 FPS</span>
+          <span className="text-slate-600">·</span>
+          <span>10 protocols</span>
+          <span className="text-slate-600">·</span>
+          <span className="text-phosphor">free &amp; open source</span>
         </motion.div>
       </div>
 
@@ -154,6 +166,12 @@ export function Hero() {
         ref={shotRef}
         className="relative mx-auto mt-20 max-w-6xl px-5 [perspective:1600px] sm:mt-24 sm:px-8"
       >
+        <div className="mb-5 flex items-center justify-center gap-2 font-mono text-xs text-slate-500">
+          <span className="text-phosphor" aria-hidden>❯</span>
+          <span className="text-slate-300">./winssh-pro</span>
+          <span className="text-slate-600">--preview</span>
+          <span className="cursor-blink" aria-hidden />
+        </div>
         <div
           aria-hidden
           className="absolute inset-x-[8%] top-[6%] h-[70%] rounded-full bg-[radial-gradient(closest-side,rgba(59,130,246,0.35),rgba(139,92,246,0.18)_60%,transparent)] blur-3xl"
@@ -176,6 +194,10 @@ export function Hero() {
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/[0.06]"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-30 mix-blend-overlay bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_3px)]"
           />
         </motion.div>
         <div

@@ -28,6 +28,10 @@
   --color-brand-blue: #3b82f6;
   --color-brand-violet: #8b5cf6;
   --color-brand-purple: #a855f7;
+  /* 极客升级：电光青 + 磷光绿，用于终端提示符、HUD 与霓虹描边 */
+  --color-neon: #22d3ee;
+  --color-neon-soft: #67e8f9;
+  --color-phosphor: #4ade80;
 
   --animate-flow: flow 2.8s linear infinite;
   --animate-fill: frame-fill 1s linear infinite;
@@ -187,4 +191,59 @@
     color: #cbd5e1;
     font-weight: 600;
   }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   极客氛围层：扫描线 + 网格 + 暗角，固定铺满整页，极淡，不抢内容。
+   只在精细指针 / 非减弱动效时启用扫描线漂移。 */
+.geek-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.028) 0px, rgba(148, 163, 184, 0.028) 1px, transparent 1px, transparent 3px),
+    linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+  background-size: 100% 3px, 44px 44px, 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 92%);
+}
+.geek-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 120% 90% at 50% 0%, transparent 55%, rgba(3, 7, 18, 0.55) 100%);
+}
+
+/* 霓虹文字辉光 */
+@utility text-neon {
+  color: var(--color-neon-soft);
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.55), 0 0 22px rgba(34, 211, 238, 0.25);
+}
+@utility text-phosphor {
+  color: var(--color-phosphor);
+  text-shadow: 0 0 8px rgba(74, 222, 128, 0.5), 0 0 20px rgba(74, 222, 128, 0.22);
+}
+/* 霓虹描边卡片 */
+@utility neon-ring {
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.04), 0 0 28px -6px rgba(34, 211, 238, 0.28), inset 0 0 24px -16px rgba(34, 211, 238, 0.4);
+}
+/* 终端光标 */
+@utility cursor-blink {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  vertical-align: -0.18em;
+  background: var(--color-neon);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
+  animation: blink 1.06s step-end infinite;
+}
+/* 终端提示符 eyebrow */
+@utility prompt-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--color-neon-soft);
 }

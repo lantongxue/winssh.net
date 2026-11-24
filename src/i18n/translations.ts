@@ -144,6 +144,32 @@ const zh = {
           '面板收起后，状态栏仍持续显示关键指标'
         ]
       },
+      docker: {
+        tag: 'Docker',
+        title: '容器与 Swarm，一个窗口管完。',
+        desc: '不用另开一套面板。经现有 SSH 会话接上 Docker Engine API，容器与 Swarm 就在右栏里管理，日志、统计、文件、终端一应俱全。',
+        points: [
+          '容器、镜像、服务、节点分栏列出，状态与运行时长一目了然',
+          '容器详情实时刷新 CPU、内存、网络与进程统计',
+          '流式日志跟随，可加时间戳，向上滚动自动暂停',
+          '容器内文件浏览与内嵌终端，停止 / 重启 / 删除一键操作',
+          'Swarm 服务、节点与任务管理，支持扩缩容',
+          '复用 SSH 连接接 Engine API，服务器无需额外开放端口'
+        ]
+      },
+      vault: {
+        tag: '凭据',
+        title: '密码与密钥，各归其位。',
+        desc: '账号密码、SSH 私钥、API 令牌分档存放，分组、标签、星标随手整理。新建主机时一键取用，不用再翻聊天记录找密码。',
+        points: [
+          '账号密码、SSH 私钥、API 令牌分类管理',
+          '分组、标签与星标，按名称、账号或标签搜索即达',
+          '星标收藏，特别关注里集中查看常用凭据',
+          'SSH 私钥展示指纹，可复制公钥、另存 .pem',
+          '新建主机时一键取用凭据，免重复输入',
+          '只存在本机数据库，不上传任何地方'
+        ]
+      },
       assistant: {
         tag: 'AI 助手',
         title: '一个懂服务器的 AI 助手。',
@@ -178,11 +204,6 @@ const zh = {
     eyebrow: '细节',
     title: '还有很多细节。',
     items: [
-      {
-        icon: 'vault',
-        title: '凭据库',
-        desc: '密码、SSH 密钥与 API 令牌集中管理，支持分组、标签与星标，新建主机时一键填入。'
-      },
       {
         icon: 'key',
         title: '密钥与密码生成',
@@ -434,6 +455,32 @@ const en: Dict = {
           'Collapse the panel and the status bar keeps the key numbers in view'
         ]
       },
+      docker: {
+        tag: 'Docker',
+        title: 'Containers and Swarm, in one window.',
+        desc: 'No separate panel to open. Over your existing SSH session it talks to the Docker Engine API, so containers and Swarm live in the right-hand pane — logs, stats, files and a terminal included.',
+        points: [
+          'Containers, images, services and nodes in their own tabs, with status and uptime',
+          'Live CPU, memory, network and process stats on every container',
+          'Streaming logs with optional timestamps; scroll up to pause',
+          'Browse a container’s files and open a terminal inside it; stop / restart / remove in one click',
+          'Swarm services, nodes and tasks, with scaling',
+          'Rides the SSH connection to the Engine API — no extra port exposed on the server'
+        ]
+      },
+      vault: {
+        tag: 'Credentials',
+        title: 'Passwords and keys, in their place.',
+        desc: 'Account passwords, SSH private keys and API tokens filed by kind, with groups, tags and stars. Pick one when you create a host — no more digging through chat history for a password.',
+        points: [
+          'Account passwords, SSH private keys and API tokens, sorted by kind',
+          'Groups, tags and stars; search by name, account or tag',
+          'Star favorites, gathered in a dedicated view for the ones you use most',
+          'SSH keys show their fingerprint; copy the public key or save the .pem',
+          'One click fills a credential into a new host form',
+          'Stored only in the local database — never uploaded anywhere'
+        ]
+      },
       assistant: {
         tag: 'AI assistant',
         title: 'An AI assistant that knows your servers.',
@@ -468,11 +515,6 @@ const en: Dict = {
     eyebrow: 'Details',
     title: 'And all the details.',
     items: [
-      {
-        icon: 'vault',
-        title: 'Credential vault',
-        desc: 'Passwords, SSH keys and API tokens in one place: grouped, tagged, starred, and one click away from any host form.'
-      },
       {
         icon: 'key',
         title: 'Key & password generator',

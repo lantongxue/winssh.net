@@ -29,8 +29,10 @@ export function Reveal({
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-sky-400/90">
-      {children}
+    <p className="prompt-label inline-flex items-center gap-2 rounded-md border border-cyan-400/15 bg-cyan-400/[0.04] px-3 py-1.5">
+      <span className="text-neon" aria-hidden>❯</span>
+      <span className="text-slate-200">{children}</span>
+      <span className="cursor-blink" aria-hidden />
     </p>
   )
 }
