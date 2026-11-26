@@ -3,7 +3,7 @@ import { SCHEMES } from '../content/schemes'
 import { screenshots } from '../content/screenshots'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Brackets, FigLabel, Heading, Reveal, Section } from './ui'
+import { Brackets, FigLabel, Heading, Section } from './ui'
 
 function Rows({ rows, labelWidth }: { rows: { label: string; value: string }[]; labelWidth: string }) {
   return (
@@ -32,7 +32,10 @@ function Plate({
   children: ReactNode
 }) {
   return (
-    <div className="flex min-h-80 flex-col bg-sheet px-5 pb-8 pt-7 sm:px-8">
+    <div
+      data-block="soft"
+      className="relative flex min-h-80 flex-col bg-sheet px-5 pb-8 pt-7 sm:px-8"
+    >
       <span className="font-mono text-[11px] tracking-[0.08em] text-signal">{label}</span>
       <h3 className="mt-2.5 text-xl font-medium leading-snug text-ink-strong">{title}</h3>
       <p className="mt-2.5 text-pretty text-sm leading-[1.75] text-ink-dim">{desc}</p>
@@ -49,15 +52,15 @@ export function WhatsNew() {
   return (
     <Section id="new" flush>
       <div className="flex flex-wrap items-center gap-x-12 gap-y-10">
-        <Reveal className="min-w-0 flex-[5_1_23rem]">
+        <div data-block className="relative min-w-0 flex-[5_1_23rem]">
           <FigLabel n="02">{t.whatsNew.fig}</FigLabel>
           <Heading className="mt-4">{t.whatsNew.title}</Heading>
           <p className="mb-6 mt-4 text-pretty text-[15px] leading-[1.8] text-ink-dim">
             {t.whatsNew.desc}
           </p>
           <Rows rows={t.whatsNew.rows} labelWidth="w-[5.25rem]" />
-        </Reveal>
-        <Reveal delay={0.1} className="relative min-w-0 flex-[7_1_32rem]">
+        </div>
+        <div data-block data-block-dir="y" className="relative min-w-0 flex-[7_1_32rem]">
           <img
             src={docker.src}
             width={docker.width}
@@ -67,7 +70,7 @@ export function WhatsNew() {
             className="block h-auto w-full border border-rule-strong"
           />
           <Brackets corners={['tl', 'br']} />
-        </Reveal>
+        </div>
       </div>
 
       <div className="-mx-5 mt-14 grid gap-px border-y border-rule bg-rule sm:-mx-8 sm:mt-16 md:grid-cols-3">

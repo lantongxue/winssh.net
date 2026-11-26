@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { Dict } from '../i18n/translations'
-import { Heading, Reveal, Section } from './ui'
+import { Heading, Section } from './ui'
 
 type GroupKey = 'shell' | 'files' | 'desktop' | 'network'
 type TileKey = keyof Dict['connections']['names']
@@ -26,27 +26,30 @@ const TILES: { key: TileKey; symbol: string; port: string | null; group: GroupKe
 export function Connections() {
   const { t } = useLanguage()
   const [active, setActive] = useState<GroupKey | null>(null)
-
   const groupTitle = (key: GroupKey) =>
     t.connections.groups.find((group) => group.key === key)?.title ?? ''
 
   return (
     <Section id="connections">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+      <div
+        data-block
+        className="relative flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
+      >
         <Heading>{t.connections.title}</Heading>
         <span className="font-mono text-xs text-ink-dim">{t.connections.portNote}</span>
       </div>
 
-      <Reveal className="mt-9 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-9 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-6">
         {TILES.map((tile) => {
           const on = active === tile.group
           const dimmed = active !== null && !on
           return (
             <div
               key={tile.key}
+              data-block="soft"
               onMouseEnter={() => setActive(tile.group)}
               onMouseLeave={() => setActive(null)}
-              className="bg-sheet transition-colors duration-200 hover:bg-sheet-raised"
+              className="relative bg-sheet transition-colors duration-200 hover:bg-sheet-raised"
             >
               <div
                 className={`flex min-h-[9.25rem] flex-col justify-between px-4 py-3.5 transition-opacity duration-200 ${
@@ -69,7 +72,7 @@ export function Connections() {
             </div>
           )
         })}
-      </Reveal>
+      </div>
 
       <ul className="mt-8 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
         {t.connections.groups.map((group) => {
@@ -80,7 +83,8 @@ export function Connections() {
               key={group.key}
               onMouseEnter={() => setActive(key)}
               onMouseLeave={() => setActive(null)}
-              className="border-t border-rule pt-4"
+              data-block="soft"
+              className="relative border-t border-rule pt-4"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h3

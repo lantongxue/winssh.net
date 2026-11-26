@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDownToLine, ArrowUpRight } from 'lucide-react'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -11,11 +10,10 @@ import {
   useDetectedSystem,
   useReleases
 } from '../lib/github'
-import { Crosshairs, EASE_OUT, OsIcon, rich } from './ui'
+import { Crosshairs, OsIcon, rich } from './ui'
 
 export function Hero() {
   const { t, lang } = useLanguage()
-  const reduceMotion = useReducedMotion()
   const releases = useReleases()
   const system = useDetectedSystem()
 
@@ -32,15 +30,6 @@ export function Hero() {
         : t.hero.comingSoon
       : null
 
-  const enter = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: EASE_OUT }
-        }
-
   return (
     <>
       <section
@@ -48,36 +37,29 @@ export function Hero() {
         className="relative border-b border-rule px-5 pb-14 pt-14 sm:px-8 sm:pb-16 sm:pt-[4.75rem]"
       >
         <div className="flex flex-wrap items-end gap-x-16 gap-y-9">
-          <div className="min-w-0 flex-[7_1_35rem]">
-            <motion.a
-              {...enter(0)}
+          {/* 首屏切成三块：左栏（修订号 + 标题）、右栏（简介 + 按钮）、下方四格规格，见 useBlockCuts */}
+          <div data-block className="relative min-w-0 flex-[7_1_35rem]">
+            <a
               href={latest ? '#changelog' : '#download'}
               className={`inline-flex h-11 items-center font-mono text-xs tracking-[0.08em] text-signal hover:underline ${rev ? '' : 'invisible'}`}
             >
               {rev ?? t.hero.comingSoon}
-            </motion.a>
+            </a>
             {lang === 'zh' ? (
               // 品牌字标：四个字正好排满左栏，自上而下由实转淡，和页脚上方的巨幅字标呼应
-              <motion.h1
-                {...enter(0.06)}
-                className="mt-1 font-wordmark text-[clamp(4.5rem,12vw,10rem)] font-black leading-[1.1] tracking-[0.06em] text-wordmark"
-              >
+              <h1 className="mt-1 font-wordmark text-[clamp(4.5rem,12vw,10rem)] font-black leading-[1.1] tracking-[0.06em] text-wordmark">
                 {t.hero.title[0]}
-              </motion.h1>
+              </h1>
             ) : (
-              <motion.h1
-                {...enter(0.06)}
-                className="mt-3 text-[clamp(3rem,7vw,6rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong"
-              >
+              <h1 className="mt-3 text-[clamp(3rem,7vw,6rem)] font-light leading-[1.08] tracking-[-0.02em] text-ink-strong">
                 {t.hero.title.map((line) => (
                   <span key={line} className="block">
                     {rich(line)}
                   </span>
                 ))}
-              </motion.h1>
+              </h1>
             )}
-            <motion.p
-              {...enter(0.1)}
+            <p
               className={
                 lang === 'zh'
                   ? 'mt-4 font-mono text-xs uppercase tracking-[0.42em] text-ink-dim sm:text-[13px]'
@@ -85,17 +67,12 @@ export function Hero() {
               }
             >
               {t.hero.kicker}
-            </motion.p>
+            </p>
           </div>
 
-          <div className="min-w-0 flex-[5_1_22.5rem]">
-            <motion.p
-              {...enter(0.14)}
-              className="text-pretty text-[1.0625rem] leading-[1.8] text-ink-dim"
-            >
-              {t.hero.desc}
-            </motion.p>
-            <motion.div {...enter(0.22)} className="mt-7 flex flex-wrap gap-3.5">
+          <div data-block="soft" className="relative min-w-0 flex-[5_1_22.5rem]">
+            <p className="text-pretty text-[1.0625rem] leading-[1.8] text-ink-dim">{t.hero.desc}</p>
+            <div className="mt-7 flex flex-wrap gap-3.5">
               <a
                 href={build ? build.url : '#download'}
                 className="inline-flex h-12 items-center gap-2.5 whitespace-nowrap rounded-xs bg-signal px-[1.375rem] text-[15px] font-bold text-signal-ink transition-[filter,transform] hover:brightness-110 active:translate-y-px"
@@ -118,7 +95,7 @@ export function Hero() {
                 {t.hero.ctaGithub}
                 <ArrowUpRight className="size-4" strokeWidth={1.5} />
               </a>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -126,7 +103,11 @@ export function Hero() {
       <div className="relative grid grid-cols-2 gap-px border-b border-rule bg-rule lg:grid-cols-4">
         <Crosshairs />
         {t.specs.map((spec) => (
-          <div key={spec.label} className="bg-sheet px-5 py-5 sm:px-8 sm:py-[1.375rem]">
+          <div
+            key={spec.label}
+            data-block="soft"
+            className="relative bg-sheet px-5 py-5 sm:px-8 sm:py-[1.375rem]"
+          >
             <div className="font-mono text-[11px] text-ink-dim">{spec.label}</div>
             <div className="mt-1.5 text-lg font-medium text-ink-strong sm:text-[1.375rem]">
               {spec.value}

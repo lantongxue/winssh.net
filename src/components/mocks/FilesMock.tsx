@@ -1,4 +1,4 @@
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView, useReducedMotion } from '../../lib/motion'
 import {
   ArrowRight,
   Check,
@@ -110,7 +110,7 @@ export function FilesMock() {
   const copy = COPY[lang]
   const reduceMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '-10% 0px' })
+  const inView = useInView(ref)
   const [progress, setProgress] = useState(18)
 
   useEffect(() => {

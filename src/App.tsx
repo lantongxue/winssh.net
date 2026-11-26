@@ -16,13 +16,22 @@ import { Performance } from './components/Performance'
 import { ScrollToTop } from './components/ScrollToTop'
 import { WhatsNew } from './components/WhatsNew'
 import { LanguageProvider } from './i18n/LanguageContext'
+import { useRef } from 'react'
+import { useBlockCuts, useScrollTriggerAutoRefresh } from './lib/motion'
 
 export default function App() {
+  const sheet = useRef<HTMLDivElement>(null)
+  useScrollTriggerAutoRefresh()
+  useBlockCuts(sheet)
+
   return (
     <LanguageProvider>
       <div className="relative min-h-dvh overflow-x-clip sheet:pb-12">
         {/* 图纸：整页内容都画在这张居中的纸上，两侧竖线只在视口比纸宽时出现 */}
-        <div className="mx-auto flex min-h-dvh max-w-[1296px] flex-col border-rule bg-sheet/70 sheet:border-x sheet:border-b">
+        <div
+          ref={sheet}
+          className="mx-auto flex min-h-dvh max-w-[1296px] flex-col border-rule bg-sheet/70 sheet:border-x sheet:border-b"
+        >
           <Navbar />
           <main>
             <Hero />

@@ -1,32 +1,6 @@
-import { motion, useReducedMotion } from 'motion/react'
 import { Fragment, type ReactNode } from 'react'
 import type { Crop, Shot } from '../content/screenshots'
 import type { Platform } from '../lib/github'
-
-export const EASE_OUT = [0.16, 1, 0.3, 1] as const
-
-export function Reveal({
-  children,
-  delay = 0,
-  className
-}: {
-  children: ReactNode
-  delay?: number
-  className?: string
-}) {
-  const reduceMotion = useReducedMotion()
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.7, delay, ease: EASE_OUT }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
-}
 
 /** 文案里用 *星号* 标出要加粗的词：标题整体是细体，只有重点词用同一字体的粗体 */
 export function rich(text: string): ReactNode {

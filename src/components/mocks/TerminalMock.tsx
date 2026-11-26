@@ -1,4 +1,4 @@
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView, useReducedMotion } from '../../lib/motion'
 import { Columns2, Rows2, Search } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { SCHEMES, type Scheme } from '../../content/schemes'
@@ -120,7 +120,7 @@ export function TerminalMock() {
   const [scheme, setScheme] = useState<Scheme>(SCHEMES[4])
   const [tick, setTick] = useState(24)
   const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { margin: '-10% 0px' })
+  const inView = useInView(ref)
 
   useEffect(() => {
     if (!inView || reduceMotion) return

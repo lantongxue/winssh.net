@@ -2,7 +2,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { lazy, Suspense, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { RELEASES_URL, latestRelease, useReleases, type Release } from '../lib/github'
-import { Heading, Reveal, Section } from './ui'
+import { Heading, Section } from './ui'
 
 const VISIBLE = 5
 
@@ -38,7 +38,10 @@ function ReleaseEntry({ release, isLatest }: { release: Release; isLatest: boole
   const name = release.name && release.name !== release.tag_name ? release.name : null
 
   return (
-    <article className="grid gap-x-10 gap-y-3 border-t border-rule py-7 sm:grid-cols-[11rem_minmax(0,1fr)]">
+    <article
+      data-block="soft"
+      className="relative grid gap-x-10 gap-y-3 border-t border-rule py-7 sm:grid-cols-[11rem_minmax(0,1fr)]"
+    >
       <div>
         <p className="font-mono text-base text-ink-strong">{release.tag_name}</p>
         <p className="mt-1 font-mono text-xs text-ink-dim">{date}</p>
@@ -116,7 +119,7 @@ export function Changelog() {
 
   return (
     <Section id="changelog">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div data-block className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
           <Heading>{t.changelog.title}</Heading>
           <p className="mt-4 text-[15px] leading-[1.8] text-ink-dim">{t.changelog.desc}</p>
@@ -132,7 +135,7 @@ export function Changelog() {
         </a>
       </div>
 
-      <Reveal className="mt-10 border-b border-rule">
+      <div className="mt-10 border-b border-rule">
         {releases.status === 'ready' && list.length > 0
           ? list.map((release) => (
               <ReleaseEntry
@@ -146,7 +149,7 @@ export function Changelog() {
                 {releases.status === 'error' ? t.changelog.error : t.changelog.empty}
               </p>
             )}
-      </Reveal>
+      </div>
     </Section>
   )
 }

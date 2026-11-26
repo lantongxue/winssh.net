@@ -40,7 +40,6 @@
   --animate-blink: blink 1.06s step-end infinite;
   --animate-pin: pin-ping 2.6s ease-out infinite;
   --animate-playhead: playhead 8s linear infinite;
-  --animate-panel-in: panel-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes flow {
     to {
@@ -72,13 +71,6 @@
     }
     to {
       left: 100%;
-    }
-  }
-
-  @keyframes panel-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
     }
   }
 }
@@ -238,6 +230,46 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/*
+ * 切块入场（逻辑见 src/lib/motion.ts 的 useBlockCuts）。
+ * 色块画在板块自己的 ::after 上，GSAP 只改两个变量：--cut（0–1 的覆盖比例）和 --cut-origin（从哪一侧扫）。
+ * 等待入场时只藏板块里的内容（子元素 visibility: hidden、直接文字透明），板块自己的底色和发丝线保留，
+ * 网格里的小格不会露出底下 gap 的线色。
+ * 脚本没跑或开了「减少动态效果」时 data-cut 不会出现，板块照常显示。
+ */
+@layer components {
+  [data-block] {
+    isolation: isolate;
+  }
+
+  [data-block]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    background: var(--color-signal);
+    transform: scaleX(var(--cut, 0));
+    transform-origin: var(--cut-origin, left center);
+  }
+
+  [data-block='soft']::after {
+    background: var(--color-tick);
+  }
+
+  [data-block-dir='y']::after {
+    transform: scaleY(var(--cut, 0));
+  }
+
+  [data-cut='wait'] {
+    color: transparent;
+  }
+
+  [data-cut='wait'] > * {
+    visibility: hidden;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

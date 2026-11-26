@@ -16,7 +16,7 @@ import {
   type Platform,
   type Release
 } from '../lib/github'
-import { Heading, OsIcon, Reveal, Section } from './ui'
+import { Heading, OsIcon, Section } from './ui'
 
 const PLATFORMS: Platform[] = ['windows', 'macos', 'linux']
 
@@ -87,7 +87,10 @@ function PlatformColumn({ platform, builds }: { platform: Platform; builds: Buil
     (a, b) => archRank(a) - archRank(b) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)
   )
   return (
-    <div className="flex h-full flex-col bg-sheet px-5 pb-7 pt-7 sm:px-8">
+    <div
+      data-block="soft"
+      className="relative flex h-full flex-col bg-sheet px-5 pb-7 pt-7 sm:px-8"
+    >
       <div className="flex items-center gap-3">
         <OsIcon platform={platform} className="size-5 text-ink-soft" />
         <h3 className="text-[1.75rem] font-medium leading-tight text-ink-strong">
@@ -192,7 +195,7 @@ export function Download() {
 
   return (
     <Section id="download" flush>
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+      <div data-block className="relative flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div>
           <Heading>{t.download.title}</Heading>
           <p className="mt-4 max-w-xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
@@ -232,9 +235,9 @@ export function Download() {
       {latest && (
         <>
           {recommended && (
-            <Reveal className="mt-9">
+            <div data-block className="relative mt-9">
               <Recommended build={recommended} />
-            </Reveal>
+            </div>
           )}
           <Band className="grid gap-px bg-rule md:grid-cols-3">
             {PLATFORMS.map((platform) => (

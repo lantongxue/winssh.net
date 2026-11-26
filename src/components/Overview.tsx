@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { screenshots } from '../content/screenshots'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Brackets, FigLabel, Reveal, Section } from './ui'
+import { Brackets, FigLabel, Section } from './ui'
 
 // 图钉在总览截图上的位置（占整张图的百分比），顺序与 translations 里的 overview.pins 一一对应。
 // 换截图时要一起核对：每个图钉都落在对应面板的空白处，不压住文字。
@@ -28,7 +28,7 @@ export function Overview() {
         </span>
       </div>
 
-      <Reveal className="relative mt-5">
+      <div data-block data-block-dir="y" className="relative mt-5">
         <img
           src={shot.src}
           width={shot.width}
@@ -52,7 +52,7 @@ export function Overview() {
             {index + 1}
           </span>
         ))}
-      </Reveal>
+      </div>
 
       <ol className="mt-8 grid gap-x-7 gap-y-6 sm:grid-cols-2 lg:grid-cols-5">
         {t.overview.pins.map((pin, index) => (
@@ -60,7 +60,8 @@ export function Overview() {
             key={pin.title}
             onMouseEnter={() => setActive(index)}
             onMouseLeave={() => setActive(null)}
-            className="flex gap-3"
+            data-block="soft"
+            className="relative flex gap-3"
           >
             <span
               className={`flex size-[22px] shrink-0 items-center justify-center rounded-full border border-signal font-mono text-xs transition-colors duration-200 ${

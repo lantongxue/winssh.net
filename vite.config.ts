@@ -27,8 +27,7 @@ export default defineConfig(() => {
         output: {
           manualChunks(id) {
             if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'vendor-react'
-            if (/node_modules\/(motion|motion-dom|motion-utils|framer-motion)\//.test(id))
-              return 'vendor-motion'
+            if (/node_modules\/(gsap|@gsap\/react)\//.test(id)) return 'vendor-gsap'
             if (id.includes('node_modules/lucide-react/')) return 'vendor-icons'
           }
         }

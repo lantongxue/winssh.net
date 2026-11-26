@@ -26,7 +26,6 @@ export function Features() {
   const { t, lang } = useLanguage()
   const [activeKey, setActiveKey] = useState<ChapterKey>(CHAPTERS[0].key)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-
   const activeIndex = CHAPTERS.findIndex((item) => item.key === activeKey)
   const chapter = t.features.chapters[activeKey]
   const shot = screenshots.chapters[activeKey]?.[lang]
@@ -54,16 +53,19 @@ export function Features() {
 
   return (
     <Section id="features">
-      <Heading>{t.features.title}</Heading>
-      <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
-        {t.features.desc}
-      </p>
+      <div data-block className="relative">
+        <Heading>{t.features.title}</Heading>
+        <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
+          {t.features.desc}
+        </p>
+      </div>
 
       <div className="mt-10 grid gap-x-12 gap-y-7 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
         <div
           role="tablist"
           aria-label={t.nav.features}
-          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
+          data-block="soft"
+          className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
         >
           {CHAPTERS.map(({ key, Icon }, index) => {
             const selected = key === activeKey
@@ -109,8 +111,8 @@ export function Features() {
           aria-labelledby={`feature-tab-${activeKey}`}
           className="min-w-0"
         >
-          {/* 换章节时整块重新挂载，用 CSS 关键帧淡入：动画只定义起点，就算没跑起来内容也是可见的 */}
-          <div key={activeKey} className="animate-panel-in">
+          {/* 换章节时整块重新挂载，作为新板块重新切一次（useBlockCuts 会收到新节点） */}
+          <div key={activeKey} data-block className="relative">
             <p className="font-mono text-xs tracking-[0.08em] text-signal">
               PLATE {plateNo(activeIndex)}
             </p>

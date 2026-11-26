@@ -10,7 +10,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Heading, Reveal, Section } from './ui'
+import { Heading, Section } from './ui'
 
 const ICONS: Record<string, LucideIcon> = {
   key: KeyRound,
@@ -28,12 +28,14 @@ export function MoreFeatures() {
 
   return (
     <Section id="details" flush>
-      <Heading>{t.more.title}</Heading>
+      <div data-block className="relative">
+        <Heading>{t.more.title}</Heading>
+      </div>
       <div className="-mx-5 mt-10 grid gap-px border-y border-rule bg-rule sm:-mx-8 sm:grid-cols-2 lg:grid-cols-4">
         {t.more.items.map((item, index) => {
           const Icon = ICONS[item.icon]
           return (
-            <Reveal key={item.icon} delay={(index % 4) * 0.05} className="bg-sheet">
+            <div key={item.icon} data-block="soft" className="relative bg-sheet">
               <div className="group h-full px-5 py-7 transition-colors duration-200 hover:bg-sheet-raised sm:p-8">
                 <div className="flex items-center justify-between">
                   <Icon
@@ -49,7 +51,7 @@ export function MoreFeatures() {
                   {item.desc}
                 </p>
               </div>
-            </Reveal>
+            </div>
           )
         })}
       </div>

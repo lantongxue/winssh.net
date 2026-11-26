@@ -1,8 +1,9 @@
-import type { ReactNode } from 'react'
+import { useRef, type ReactNode } from 'react'
 import icon from '../assets/brand/icon-256.webp'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
 import { ISSUES_URL, RELEASES_URL, REPO_URL, latestRelease, useReleases } from '../lib/github'
+import { gsap, useGSAP, useReducedMotion } from '../lib/motion'
 import { Crosshairs } from './ui'
 
 function Cell({
@@ -15,7 +16,7 @@ function Cell({
   children: ReactNode
 }) {
   return (
-    <div className={`bg-sheet px-5 py-4 ${className}`}>
+    <div data-block="soft" className={`relative bg-sheet px-5 py-4 ${className}`}>
       <div className="font-mono text-[10px] tracking-[0.1em] text-ink-dim">{label}</div>
       <div className="mt-1.5 text-sm text-ink-strong">{children}</div>
     </div>
@@ -30,6 +31,30 @@ export function Footer() {
   const { t, lang } = useLanguage()
   const releases = useReleases()
   const latest = releases.status === 'ready' ? latestRelease(releases.data) : null
+  const reduceMotion = useReducedMotion()
+  const wordmark = useRef<HTMLDivElement>(null)
+
+  // 巨幅字标是页面最后一块：随滚动从左往右整块切开显现，滚到页底正好露全；滚回去会重新收起
+  useGSAP(
+    () => {
+      if (reduceMotion || !wordmark.current) return
+      gsap.fromTo(
+        wordmark.current,
+        { clipPath: 'inset(0% 100% 0% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: wordmark.current,
+            start: 'top bottom',
+            end: 'bottom bottom',
+            scrub: 0.6
+          }
+        }
+      )
+    },
+    { dependencies: [reduceMotion], revertOnUpdate: true }
+  )
 
   const links = [
     { label: t.footer.repo, href: REPO_URL },
@@ -40,6 +65,7 @@ export function Footer() {
   return (
     <footer className="mt-auto">
       <div
+        ref={wordmark}
         aria-hidden
         className="select-none overflow-hidden whitespace-nowrap pl-[0.06em] pt-14 text-center font-wordmark text-[clamp(4.5rem,21vw,17rem)] font-black leading-none tracking-[0.06em] text-wordmark-ghost sm:pt-20"
       >
