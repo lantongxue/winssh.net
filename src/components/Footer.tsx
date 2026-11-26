@@ -1,88 +1,95 @@
-import { Github } from 'lucide-react'
+import type { ReactNode } from 'react'
 import icon from '../assets/brand/icon-256.webp'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
-import { ISSUES_URL, RELEASES_URL, REPO_URL } from '../lib/github'
+import { ISSUES_URL, RELEASES_URL, REPO_URL, latestRelease, useReleases } from '../lib/github'
+import { Crosshairs } from './ui'
 
+function Cell({
+  label,
+  className = '',
+  children
+}: {
+  label: string
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <div className={`bg-sheet px-5 py-4 ${className}`}>
+      <div className="font-mono text-[10px] tracking-[0.1em] text-ink-dim">{label}</div>
+      <div className="mt-1.5 text-sm text-ink-strong">{children}</div>
+    </div>
+  )
+}
+
+// 字标字体只有这四个字的字形，所以中英文页面都直接写死，不走文案表
+const WORDMARK = '集大成者'
+
+/** 页脚：先是一行渐隐的巨幅字标，下面是工程图右下角的标题栏（项目、图名、修订、许可、来源） */
 export function Footer() {
   const { t, lang } = useLanguage()
+  const releases = useReleases()
+  const latest = releases.status === 'ready' ? latestRelease(releases.data) : null
 
-  const groups = [
-    {
-      title: t.footer.product,
-      links: [
-        { label: t.nav.connections, href: '#connections' },
-        { label: t.nav.performance, href: '#performance' },
-        { label: t.nav.features, href: '#features' },
-        { label: t.nav.download, href: '#download' },
-        { label: t.nav.changelog, href: '#changelog' }
-      ]
-    },
-    {
-      title: t.footer.community,
-      links: [
-        { label: t.footer.repo, href: REPO_URL, external: true },
-        { label: t.footer.releases, href: RELEASES_URL, external: true },
-        { label: t.footer.issues, href: ISSUES_URL, external: true }
-      ]
-    }
+  const links = [
+    { label: t.footer.repo, href: REPO_URL },
+    { label: t.footer.releases, href: RELEASES_URL },
+    { label: t.footer.issues, href: ISSUES_URL }
   ]
 
   return (
-    <footer className="relative border-t border-white/[0.06]">
-      <div className="relative mx-auto max-w-7xl overflow-hidden px-5 pb-10 pt-20 sm:px-8">
-        <div className="grid grid-cols-2 gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
-            <a href="#top" className="flex items-center gap-3">
-              <img src={icon} alt="" width={36} height={36} className="size-9 rounded-[9px]" />
-              <span className="text-lg font-semibold tracking-tight text-white">WinSSH Pro</span>
-            </a>
-            <p
-              className={
-                lang === 'zh'
-                  ? 'mt-6 font-wordmark text-3xl font-black tracking-[0.12em] text-gradient-ceramic'
-                  : 'mt-6 text-2xl font-semibold tracking-tight text-gradient-ceramic'
-              }
-            >
-              {t.footer.tagline}
-            </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-500">{t.footer.desc}</p>
-          </div>
-
-          {groups.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-sm font-medium text-slate-300">{group.title}</h3>
-              <ul className="mt-5 space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <a
-                      href={link.href}
-                      {...('external' in link
-                        ? { target: '_blank', rel: 'noopener noreferrer' }
-                        : {})}
-                      className="text-sm text-slate-500 transition-colors hover:text-white"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-16 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/[0.06] pt-8 text-xs text-slate-600 sm:flex-row sm:items-center">
-          <p>{fmt(t.footer.copyright, { year: new Date().getFullYear() })}</p>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="text-slate-500 transition-colors hover:text-white"
-          >
-            <Github className="size-4" />
+    <footer className="mt-auto">
+      <div
+        aria-hidden
+        className="select-none overflow-hidden whitespace-nowrap pl-[0.06em] pt-14 text-center font-wordmark text-[clamp(4.5rem,21vw,17rem)] font-black leading-none tracking-[0.06em] text-wordmark-ghost sm:pt-20"
+      >
+        {WORDMARK}
+      </div>
+      <div className="relative grid grid-cols-2 gap-px border-t border-rule bg-rule lg:grid-cols-6">
+        <Crosshairs />
+        <Cell label="PROJECT" className="col-span-2 sm:pl-8 lg:col-span-1">
+          <a href="#top" className="flex items-center gap-2.5 font-bold">
+            <img src={icon} alt="" width={20} height={20} className="size-5 rounded-[5px]" />
+            WinSSH Pro
           </a>
-        </div>
+          <p className="mt-2 text-xs leading-relaxed text-ink-dim">{t.footer.desc}</p>
+        </Cell>
+        <Cell label="TITLE">
+          <span
+            className={
+              lang === 'zh' ? 'font-wordmark text-xl font-black tracking-[0.12em]' : 'font-medium'
+            }
+          >
+            {t.footer.tagline}
+          </span>
+        </Cell>
+        <Cell label="REV">
+          <span className="font-mono">{latest ? latest.tag_name : '-'}</span>
+        </Cell>
+        <Cell label="LICENSE">
+          <span className="font-mono">Apache-2.0</span>
+        </Cell>
+        <Cell label="SOURCE">
+          <ul>
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-8 items-center text-ink-soft transition-colors hover:text-signal"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Cell>
+        <Cell label="COPYRIGHT" className="col-span-2 lg:col-span-1 lg:pr-8">
+          <span className="text-ink-soft">
+            {fmt(t.footer.copyright, { year: new Date().getFullYear() })}
+          </span>
+        </Cell>
       </div>
     </footer>
   )

@@ -23,6 +23,6 @@ npm run build
 
 - `src/i18n/translations.ts`：全站中英文案。只写 winssh-pro 里已经实现的功能。
 - `src/components/`：页面各区块；`mocks/` 是截图到位前代替实机截图的界面示意图。
-- `src/content/screenshots.ts`：实机截图清单。图片放进 `public/screenshots/` 后在这里登记，对应章节就会改用截图。
+- `src/content/screenshots.ts`：实机截图清单。图片放进 `public/screenshots/` 后在这里登记，对应章节就会改用截图。换总览截图时，同步核对 `src/components/Overview.tsx` 里图钉的坐标。
 - `src/content/schemes.ts`：终端配色，与 winssh-pro `crates/winssh-terminal/src/scheme.rs` 保持一致。
 - `src/lib/github.ts`：版本与下载数据。页面只请求 `/api/v1/*`，由 `cloud-functions/api.go` 代理并缓存 GitHub API，避免浏览器直连触发限流；产物下载地址使用云函数按 `GITHUB_MIRROR` 改写后的镜像加速地址。

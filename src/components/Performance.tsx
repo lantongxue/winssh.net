@@ -1,7 +1,6 @@
-import { Gauge } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
 import type { Platform } from '../lib/github'
-import { OsIcon, Reveal, SectionHeading } from './ui'
+import { FigLabel, Heading, OsIcon, Reveal, Section } from './ui'
 
 const GPU_APIS: { platform: Platform; name: string; api: string }[] = [
   { platform: 'macos', name: 'macOS', api: 'Metal' },
@@ -11,117 +10,85 @@ const GPU_APIS: { platform: Platform; name: string; api: string }[] = [
 
 const STACK = ['Rust', 'GPUI', 'alacritty_terminal', 'russh', 'Tokio', 'SQLite']
 
-const FRAMES = Array.from({ length: 120 }, (_, index) => index)
-
-function FrameRow({ bright }: { bright?: boolean }) {
-  return (
-    <div className="flex h-full items-end gap-[2px] sm:gap-[3px]">
-      {FRAMES.map((frame) => (
-        <span
-          key={frame}
-          className={`flex-1 rounded-full ${frame % 10 === 0 ? 'h-full' : 'h-3/5'} ${
-            bright ? 'bg-gradient-to-t from-sky-500 to-violet-400' : 'bg-white/[0.08]'
-          }`}
-        />
-      ))}
-    </div>
-  )
-}
+const MARKS = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]
 
 export function Performance() {
   const { t } = useLanguage()
 
   return (
-    <section id="performance" className="relative overflow-hidden py-28 sm:py-36">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/3 h-[36rem] w-[70rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(14,40,86,0.7),transparent)]"
-      />
+    <Section id="performance" flush>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <Heading>{t.performance.title}</Heading>
+        <FigLabel n="03">{t.performance.fig}</FigLabel>
+      </div>
+      <p className="mt-5 max-w-2xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
+        {t.performance.desc}
+      </p>
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow={t.performance.eyebrow}
-          title={t.performance.title}
-          desc={t.performance.desc}
-        />
+      {/* 一秒的标尺：最左边那一格橙色就是一帧 */}
+      <Reveal className="mt-10">
+        <div className="h-[30px] font-mono text-xs text-signal">{t.performance.frameLabel}</div>
+        <div aria-hidden className="frame-ruler relative h-16 overflow-hidden border-x border-tick">
+          <span className="absolute inset-y-0 left-0 w-[0.8333%] bg-signal" />
+          <span className="absolute inset-y-0 left-0 w-px animate-playhead bg-signal" />
+        </div>
+        <div
+          aria-hidden
+          className="mt-2 flex justify-between font-mono text-[11px] text-ink-dim"
+        >
+          {MARKS.map((mark, index) => (
+            <span key={mark} className={index % 2 === 1 ? 'hidden sm:inline' : undefined}>
+              {mark === 1000 ? '1000 ms' : mark}
+            </span>
+          ))}
+        </div>
+      </Reveal>
 
-        <Reveal delay={0.1} className="mt-16">
-          <div className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-b from-white/[0.035] to-white/[0.01] p-6 sm:p-10">
-            <div className="flex flex-col gap-10 lg:flex-row lg:items-end">
-              <div className="shrink-0">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-gradient-brand text-[7rem] font-semibold leading-none tracking-[-0.06em] sm:text-[9rem]">
-                    120
-                  </span>
-                  <span className="font-mono text-xl font-medium text-slate-400">FPS</span>
+      <dl className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+        {t.performance.stats.map((stat, index) => (
+          <Reveal key={stat.value} delay={index * 0.06} className="flex flex-col-reverse gap-2">
+            <dt className="text-pretty text-sm text-ink-dim">{stat.label}</dt>
+            <dd className="text-[2.75rem] font-medium leading-[1.1] tracking-[-0.02em] text-ink-strong sm:text-[3.5rem]">
+              {stat.value}
+            </dd>
+          </Reveal>
+        ))}
+      </dl>
+
+      <div className="-mx-5 mt-14 grid gap-px border-y border-rule bg-rule sm:-mx-8 lg:grid-cols-[3fr_2fr]">
+        <div className="bg-sheet px-5 py-7 sm:px-8">
+          <h3 className="font-mono text-[11px] text-ink-dim">{t.performance.gpuTitle}</h3>
+          <div className="mt-5 grid grid-cols-3 gap-4">
+            {GPU_APIS.map((item) => (
+              <div key={item.platform}>
+                <div className="text-xl font-medium text-ink-strong sm:text-[1.75rem]">
+                  {item.api}
+                </div>
+                <div className="mt-1.5 flex items-center gap-2 text-[13px] text-ink-dim">
+                  <OsIcon platform={item.platform} className="size-3.5" />
+                  {item.name}
                 </div>
               </div>
-
-              <div className="min-w-0 flex-1">
-                <div className="mb-3 flex items-center justify-between font-mono text-xs text-slate-500">
-                  <span>0 ms</span>
-                  <span className="text-slate-300">
-                    {t.performance.second} · {t.performance.frames}
-                  </span>
-                  <span>1000 ms</span>
-                </div>
-                <div className="relative h-14 sm:h-16" aria-hidden>
-                  <FrameRow />
-                  <div className="absolute inset-0 animate-fill">
-                    <FrameRow bright />
-                  </div>
-                </div>
-                <div className="mt-4 flex items-center gap-2 font-mono text-xs text-slate-300">
-                  <span className="inline-block h-3 w-[3px] rounded-full bg-sky-400" />
-                  {t.performance.frame}
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
-        </Reveal>
-
-        <div className="mt-4 grid gap-4 lg:grid-cols-5">
-          <Reveal delay={0.15} className="lg:col-span-3">
-            <div className="h-full rounded-3xl border border-white/[0.07] bg-white/[0.02] p-6 sm:p-8">
-              <h3 className="text-sm font-medium text-slate-300">{t.performance.gpuTitle}</h3>
-              <div className="mt-6 grid grid-cols-3 gap-3">
-                {GPU_APIS.map((item) => (
-                  <div
-                    key={item.platform}
-                    className="rounded-2xl border border-white/[0.06] bg-ink-900/60 p-4 sm:p-5"
-                  >
-                    <OsIcon platform={item.platform} className="size-5 text-slate-400" />
-                    <div className="mt-6 text-lg font-semibold tracking-tight text-white sm:text-2xl">
-                      {item.api}
-                    </div>
-                    <div className="mt-1 text-xs text-slate-500">{item.name}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.2} className="lg:col-span-2">
-            <div className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.02] p-6 sm:p-8">
-              <h3 className="text-sm font-medium text-slate-300">{t.performance.stackTitle}</h3>
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {STACK.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-lg border border-white/[0.07] bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-slate-200"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto flex items-start gap-2.5 pt-8 text-sm leading-relaxed text-slate-400">
-                <Gauge className="mt-0.5 size-4 shrink-0 text-sky-400" />
-                {t.performance.fpsTip}
-              </p>
-            </div>
-          </Reveal>
+        </div>
+        <div className="flex flex-col bg-sheet px-5 py-7 sm:px-8">
+          <h3 className="font-mono text-[11px] text-ink-dim">{t.performance.stackTitle}</h3>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {STACK.map((item) => (
+              <li
+                key={item}
+                className="border border-rule-strong px-2.5 py-1 font-mono text-xs text-ink-soft"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-auto pt-6 text-pretty text-[13px] leading-relaxed text-ink-dim">
+            {t.performance.fpsTip}
+          </p>
         </div>
       </div>
-    </section>
+    </Section>
   )
 }

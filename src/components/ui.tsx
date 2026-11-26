@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
+import type { Crop, Shot } from '../content/screenshots'
 import type { Platform } from '../lib/github'
 
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const
@@ -16,10 +17,10 @@ export function Reveal({
   const reduceMotion = useReducedMotion()
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.8, delay, ease: EASE_OUT }}
+      transition={{ duration: 0.7, delay, ease: EASE_OUT }}
       className={className}
     >
       {children}
@@ -27,52 +28,102 @@ export function Reveal({
   )
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
+/** 文案里用 *星号* 标出要加粗的词：标题整体是细体，只有重点词用同一字体的粗体 */
+export function rich(text: string): ReactNode {
+  return text.split('*').map((part, index) =>
+    index % 2 === 1 ? (
+      <strong key={index} className="font-bold">
+        {part}
+      </strong>
+    ) : (
+      <Fragment key={index}>{part}</Fragment>
+    )
+  )
+}
+
+export function Heading({
+  children,
+  className = ''
+}: {
+  children: string | string[]
+  className?: string
+}) {
+  const lines = Array.isArray(children) ? children : [children]
   return (
-    <p className="prompt-label inline-flex items-center gap-2 rounded-md border border-cyan-400/15 bg-cyan-400/[0.04] px-3 py-1.5">
-      <span className="text-neon" aria-hidden>❯</span>
-      <span className="text-slate-200">{children}</span>
-      <span className="cursor-blink" aria-hidden />
+    <h2
+      className={`text-balance text-[clamp(1.875rem,3.6vw,2.75rem)] font-light leading-[1.25] tracking-[-0.01em] text-ink-strong ${className}`}
+    >
+      {lines.map((line) => (
+        <span key={line} className={lines.length > 1 ? 'block' : undefined}>
+          {rich(line)}
+        </span>
+      ))}
+    </h2>
+  )
+}
+
+/** 图号：FIG. 01 · 说明 */
+export function FigLabel({ n, children }: { n: string; children: ReactNode }) {
+  return (
+    <p className="flex items-baseline gap-3.5">
+      <span className="font-mono text-xs tracking-[0.08em] text-signal">FIG. {n}</span>
+      <span className="text-[15px] text-ink">{children}</span>
     </p>
   )
 }
 
-export function SectionHeading({
-  eyebrow,
-  title,
-  desc,
-  align = 'center'
-}: {
-  eyebrow: string
-  title: string | string[]
-  desc?: string
-  align?: 'center' | 'left'
-}) {
-  const lines = Array.isArray(title) ? title : [title]
-  const centered = align === 'center'
+/** 区块上沿的两个十字标记，落在图纸横线与竖线的交点上 */
+export function Crosshairs() {
   return (
-    <Reveal className={centered ? 'mx-auto max-w-3xl text-center' : 'max-w-2xl'}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-5 text-balance text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-6xl">
-        {lines.map((line, index) => (
-          <span
-            key={line}
-            className={
-              index === lines.length - 1 && lines.length > 1 ? 'block text-gradient-brand' : 'block'
-            }
-          >
-            {line}
-          </span>
-        ))}
-      </h2>
-      {desc && (
-        <p
-          className={`mt-6 text-base leading-relaxed text-slate-400 sm:text-lg ${centered ? 'mx-auto max-w-2xl text-balance' : 'text-pretty'}`}
-        >
-          {desc}
-        </p>
-      )}
-    </Reveal>
+    <>
+      <span aria-hidden className="crosshair -left-[9px] hidden sheet:block" />
+      <span aria-hidden className="crosshair -right-[9px] hidden sheet:block" />
+    </>
+  )
+}
+
+const BRACKET: Record<string, string> = {
+  tl: '-left-[7px] -top-[7px] border-l-2 border-t-2',
+  tr: '-right-[7px] -top-[7px] border-r-2 border-t-2',
+  bl: '-bottom-[7px] -left-[7px] border-b-2 border-l-2',
+  br: '-bottom-[7px] -right-[7px] border-b-2 border-r-2'
+}
+
+/** 图框四角的取景括号；父元素需要 relative */
+export function Brackets({ corners = ['tl', 'tr', 'bl', 'br'] }: { corners?: string[] }) {
+  return (
+    <>
+      {corners.map((corner) => (
+        <span
+          key={corner}
+          aria-hidden
+          className={`pointer-events-none absolute size-5 border-signal ${BRACKET[corner]}`}
+        />
+      ))}
+    </>
+  )
+}
+
+/** 图纸上的一个区块：上沿带十字标记，下沿一条发丝线。flush 用于以通栏表格收尾的区块 */
+export function Section({
+  id,
+  flush = false,
+  className = '',
+  children
+}: {
+  id?: string
+  flush?: boolean
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <section
+      id={id}
+      className={`relative px-5 pt-16 sm:px-8 sm:pt-[4.5rem] ${flush ? '' : 'border-b border-rule pb-16 sm:pb-[4.5rem]'} ${className}`}
+    >
+      <Crosshairs />
+      {children}
+    </section>
   )
 }
 
@@ -109,7 +160,41 @@ export function OsIcon({
   )
 }
 
-/** 应用窗口外框：给代码绘制的界面示意图套上一致的窗口质感 */
+/** 按取景框裁切的实机截图。maxHeight 限制高度（rem），按比例反推宽度，竖长的取景框不会撑得过高 */
+export function CroppedShot({
+  shot,
+  alt,
+  maxHeight = 30
+}: {
+  shot: Shot & { crop?: Crop }
+  alt: string
+  maxHeight?: number
+}) {
+  const crop = shot.crop ?? { x: 0, y: 0, w: 1, h: 1 }
+  const ratio = (crop.w * shot.width) / (crop.h * shot.height)
+  return (
+    <div
+      className="relative mx-auto overflow-hidden border border-rule-strong"
+      style={{ aspectRatio: ratio, width: `min(100%, ${maxHeight * ratio}rem)` }}
+    >
+      <img
+        src={shot.src}
+        alt={alt}
+        loading="lazy"
+        width={shot.width}
+        height={shot.height}
+        className="absolute max-w-none"
+        style={{
+          width: `${100 / crop.w}%`,
+          left: `${(-crop.x / crop.w) * 100}%`,
+          top: `${(-crop.y / crop.h) * 100}%`
+        }}
+      />
+    </div>
+  )
+}
+
+/** 应用窗口外框：给代码绘制的界面示意图套上一致的窗口质感。页面其余部分是直角，只有它保留系统窗口的小圆角 */
 export function AppWindow({
   title,
   children,
@@ -123,7 +208,7 @@ export function AppWindow({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl border border-white/10 bg-[#111214] shadow-[0_30px_80px_-20px_rgba(2,6,23,0.9),0_0_0_1px_rgba(255,255,255,0.02)] ${className}`}
+      className={`overflow-hidden rounded-md border border-rule-strong bg-[#111214] text-left ${className}`}
     >
       <div className="flex h-9 items-center gap-3 border-b border-white/[0.06] bg-[#17181b] px-3.5">
         <div className="flex gap-1.5" aria-hidden>

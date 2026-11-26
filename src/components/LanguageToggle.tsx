@@ -9,11 +9,11 @@ export function LanguageToggle() {
       onClick={() => setLang(lang === 'en' ? 'zh' : 'en')}
       aria-label={t.nav.language}
       title={t.nav.language}
-      className="flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-slate-500 transition-colors hover:bg-white/[0.06]"
+      className="flex h-11 items-center gap-1.5 px-2 font-mono text-xs text-ink-dim transition-colors hover:text-signal"
     >
-      <span className={lang === 'zh' ? 'text-white' : ''}>中</span>
-      <span className="text-slate-700">/</span>
-      <span className={lang === 'en' ? 'text-white' : ''}>EN</span>
+      <span className={lang === 'zh' ? 'text-ink-strong' : ''}>中</span>
+      <span className="text-tick">/</span>
+      <span className={lang === 'en' ? 'text-ink-strong' : ''}>EN</span>
     </button>
   )
 }

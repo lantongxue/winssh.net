@@ -1,14 +1,13 @@
-import { Check } from 'lucide-react'
-import type { ComponentType } from 'react'
+import { useRef, useState, type ComponentType, type KeyboardEvent } from 'react'
 import { CHAPTERS, type ChapterKey } from '../content/chapters'
-import { screenshots, type Crop, type Shot } from '../content/screenshots'
+import { screenshots } from '../content/screenshots'
 import { useLanguage } from '../i18n/LanguageContext'
 import { AssistantMock } from './mocks/AssistantMock'
 import { DesktopMock } from './mocks/DesktopMock'
 import { FilesMock } from './mocks/FilesMock'
 import { MeshMock } from './mocks/MeshMock'
 import { TerminalMock } from './mocks/TerminalMock'
-import { Reveal, SectionHeading } from './ui'
+import { Brackets, CroppedShot, Heading, Section } from './ui'
 
 // 没有登记实机截图的章节，用代码绘制的界面示意图顶上
 const MOCKS: Partial<Record<ChapterKey, ComponentType>> = {
@@ -19,96 +18,136 @@ const MOCKS: Partial<Record<ChapterKey, ComponentType>> = {
   network: MeshMock
 }
 
-function Screenshot({ shot, alt }: { shot: Shot & { crop?: Crop }; alt: string }) {
-  const crop = shot.crop ?? { x: 0, y: 0, w: 1, h: 1 }
-  const ratio = (crop.w * shot.width) / (crop.h * shot.height)
-  return (
-    <div
-      className="relative mx-auto overflow-hidden rounded-xl border border-white/10 shadow-[0_30px_80px_-20px_rgba(2,6,23,0.9)]"
-      // 高度上限 36rem，按比例反推宽度，竖长的取景框也不会撑得过高
-      style={{ aspectRatio: ratio, width: `min(100%, ${36 * ratio}rem)` }}
-    >
-      <img
-        src={shot.src}
-        alt={alt}
-        loading="lazy"
-        width={shot.width}
-        height={shot.height}
-        className="absolute max-w-none"
-        style={{
-          width: `${100 / crop.w}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`
-        }}
-      />
-    </div>
-  )
-}
+const LETTERS = 'abcdefgh'
+
+const plateNo = (index: number) => String(index + 1).padStart(2, '0')
 
 export function Features() {
   const { t, lang } = useLanguage()
+  const [activeKey, setActiveKey] = useState<ChapterKey>(CHAPTERS[0].key)
+  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+
+  const activeIndex = CHAPTERS.findIndex((item) => item.key === activeKey)
+  const chapter = t.features.chapters[activeKey]
+  const shot = screenshots.chapters[activeKey]?.[lang]
+  const Mock = MOCKS[activeKey]
+
+  // 图纸索引是一组标签页：方向键在章节之间移动，Home / End 跳到首尾
+  const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    const last = CHAPTERS.length - 1
+    let next = activeIndex
+    if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+      next = activeIndex === last ? 0 : activeIndex + 1
+    } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+      next = activeIndex === 0 ? last : activeIndex - 1
+    } else if (event.key === 'Home') {
+      next = 0
+    } else if (event.key === 'End') {
+      next = last
+    } else {
+      return
+    }
+    event.preventDefault()
+    setActiveKey(CHAPTERS[next].key)
+    tabs.current[next]?.focus()
+  }
 
   return (
-    <section id="features" className="relative py-28 sm:py-36">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow={t.features.eyebrow}
-          title={t.features.title}
-          desc={t.features.desc}
-        />
+    <Section id="features">
+      <Heading>{t.features.title}</Heading>
+      <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
+        {t.features.desc}
+      </p>
 
-        <div className="mt-24 space-y-28 sm:mt-32 sm:space-y-40">
+      <div className="mt-10 grid gap-x-12 gap-y-7 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <div
+          role="tablist"
+          aria-label={t.nav.features}
+          className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:px-0 lg:pb-0"
+        >
           {CHAPTERS.map(({ key, Icon }, index) => {
-            const chapter = t.features.chapters[key]
-            const shot = screenshots.chapters[key]?.[lang]
-            const Mock = MOCKS[key]
-            const flipped = index % 2 === 1
+            const selected = key === activeKey
             return (
-              <article key={key} className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
-                <Reveal className={`lg:col-span-5 ${flipped ? 'lg:order-2' : ''}`}>
-                  <div className="flex items-center gap-2.5 text-sm font-medium text-sky-300">
-                    <span className="flex size-8 items-center justify-center rounded-lg border border-sky-400/20 bg-sky-400/10">
-                      <Icon className="size-4" strokeWidth={1.75} />
-                    </span>
-                    {chapter.tag}
-                  </div>
-                  <h3 className="mt-6 text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
-                    {chapter.title}
-                  </h3>
-                  <p className="mt-5 text-pretty text-base leading-relaxed text-slate-400">
-                    {chapter.desc}
-                  </p>
-                  <ul className="mt-8 space-y-3.5">
-                    {chapter.points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex gap-3 text-[15px] leading-relaxed text-slate-300"
-                      >
-                        <Check
-                          className="mt-[0.3em] size-4 shrink-0 text-sky-400"
-                          strokeWidth={2.25}
-                        />
-                        <span className="text-pretty">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Reveal>
-
-                <Reveal
-                  delay={0.1}
-                  className={`relative min-w-0 lg:col-span-7 ${flipped ? 'lg:order-1' : ''}`}
+              <button
+                key={key}
+                ref={(node) => {
+                  tabs.current[index] = node
+                }}
+                type="button"
+                role="tab"
+                id={`feature-tab-${key}`}
+                aria-selected={selected}
+                aria-controls="feature-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveKey(key)}
+                onKeyDown={onKeyDown}
+                className={`flex h-11 shrink-0 items-center gap-3 border px-3.5 text-sm transition-colors lg:h-12 lg:border-x-0 lg:border-b-0 lg:border-t lg:border-rule lg:px-0 lg:last:border-b ${
+                  selected
+                    ? 'border-signal text-ink-strong'
+                    : 'border-rule text-ink-dim hover:text-ink'
+                }`}
+              >
+                <span
+                  className={`font-mono text-[11px] ${selected ? 'text-signal' : 'text-ink-dim'}`}
                 >
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -inset-8 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,rgba(59,130,246,0.16),transparent)] blur-2xl"
-                  />
-                  {shot ? <Screenshot shot={shot} alt={chapter.title} /> : Mock ? <Mock /> : null}
-                </Reveal>
-              </article>
+                  {plateNo(index)}
+                </span>
+                <Icon className="size-4" strokeWidth={1.5} />
+                <span className="whitespace-nowrap">{t.features.chapters[key].tag}</span>
+                <span
+                  aria-hidden
+                  className={`ml-auto hidden h-px w-6 bg-signal transition-opacity lg:block ${selected ? 'opacity-100' : 'opacity-0'}`}
+                />
+              </button>
             )
           })}
         </div>
+
+        <div
+          role="tabpanel"
+          id="feature-panel"
+          aria-labelledby={`feature-tab-${activeKey}`}
+          className="min-w-0"
+        >
+          {/* 换章节时整块重新挂载，用 CSS 关键帧淡入：动画只定义起点，就算没跑起来内容也是可见的 */}
+          <div key={activeKey} className="animate-panel-in">
+            <p className="font-mono text-xs tracking-[0.08em] text-signal">
+              PLATE {plateNo(activeIndex)}
+            </p>
+            <h3 className="mt-3 text-balance text-2xl font-medium leading-snug text-ink-strong sm:text-[1.75rem]">
+              {chapter.title}
+            </h3>
+            <p className="mt-3 max-w-2xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
+              {chapter.desc}
+            </p>
+
+            <div className="relative mt-7 flex items-center justify-center border border-rule p-3 sm:min-h-[28rem] sm:p-8">
+              <Brackets />
+              {shot ? (
+                <CroppedShot shot={shot} alt={chapter.title} maxHeight={36} />
+              ) : Mock ? (
+                <div className="w-full max-w-[42rem]">
+                  <Mock />
+                </div>
+              ) : null}
+            </div>
+
+            <ul className="mt-7 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">
+              {chapter.points.map((point, index) => (
+                <li
+                  key={point}
+                  className="flex gap-3 border-t border-rule py-3.5 text-sm leading-relaxed text-ink"
+                >
+                  <span aria-hidden className="font-mono text-[11px] leading-[1.45rem] text-signal">
+                    {LETTERS[index]}
+                  </span>
+                  <span className="text-pretty">{point}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-    </section>
+    </Section>
   )
 }

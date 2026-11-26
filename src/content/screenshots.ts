@@ -32,9 +32,15 @@ const zhEn = (shot: Shot, crop?: Crop): Record<Language, Shot & { crop?: Crop }>
 
 export const screenshots: {
   overview: Record<Language, Shot>
+  whatsNew: { docker: Record<Language, Shot>; vault: Record<Language, Shot> }
   chapters: Partial<Record<ChapterKey, Record<Language, Shot & { crop?: Crop }>>>
 } = {
   overview: { zh: workspaceZh, en: workspaceZh },
+  // 「新特性」区块：Docker 用整张图，保险箱只露出左上角
+  whatsNew: {
+    docker: { zh: dockerZh, en: dockerZh },
+    vault: { zh: vaultZh, en: vaultZh }
+  },
   chapters: {
     // 中央终端区：标签栏 + 工具栏 + 终端 + 会话状态栏
     terminal: zhEn(workspaceZh, { x: 0.189, y: 0.034, w: 0.556, h: 0.665 }),

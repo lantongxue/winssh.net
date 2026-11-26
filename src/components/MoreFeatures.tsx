@@ -10,7 +10,7 @@ import {
   type LucideIcon
 } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
-import { Reveal, SectionHeading } from './ui'
+import { Heading, Reveal, Section } from './ui'
 
 const ICONS: Record<string, LucideIcon> = {
   key: KeyRound,
@@ -27,27 +27,32 @@ export function MoreFeatures() {
   const { t } = useLanguage()
 
   return (
-    <section id="details" className="relative pb-28 sm:pb-36">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading eyebrow={t.more.eyebrow} title={t.more.title} />
-        <div className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-white/[0.07] bg-white/[0.07] sm:grid-cols-2 lg:grid-cols-4">
-          {t.more.items.map((item, index) => {
-            const Icon = ICONS[item.icon]
-            return (
-              <Reveal key={item.icon} delay={(index % 4) * 0.05} className="bg-ink-950">
-                <div className="group h-full bg-white/[0.015] p-7 transition-colors hover:bg-white/[0.035] sm:p-8">
+    <Section id="details" flush>
+      <Heading>{t.more.title}</Heading>
+      <div className="-mx-5 mt-10 grid gap-px border-y border-rule bg-rule sm:-mx-8 sm:grid-cols-2 lg:grid-cols-4">
+        {t.more.items.map((item, index) => {
+          const Icon = ICONS[item.icon]
+          return (
+            <Reveal key={item.icon} delay={(index % 4) * 0.05} className="bg-sheet">
+              <div className="group h-full px-5 py-7 transition-colors duration-200 hover:bg-sheet-raised sm:p-8">
+                <div className="flex items-center justify-between">
                   <Icon
-                    className="size-5 text-sky-400 transition-colors group-hover:text-sky-300"
-                    strokeWidth={1.75}
+                    className="size-5 text-ink-dim transition-colors duration-200 group-hover:text-signal"
+                    strokeWidth={1.5}
                   />
-                  <h3 className="mt-6 text-base font-semibold text-white">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-400">{item.desc}</p>
+                  <span aria-hidden className="font-mono text-[11px] text-ink-dim">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                 </div>
-              </Reveal>
-            )
-          })}
-        </div>
+                <h3 className="mt-6 text-base font-medium text-ink-strong">{item.title}</h3>
+                <p className="mt-2.5 text-pretty text-sm leading-relaxed text-ink-dim">
+                  {item.desc}
+                </p>
+              </div>
+            </Reveal>
+          )
+        })}
       </div>
-    </section>
+    </Section>
   )
 }

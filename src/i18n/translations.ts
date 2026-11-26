@@ -7,6 +7,7 @@ const zh = {
       'WinSSH Pro 用 Rust 打造：SSH、SFTP、FTP、S3、WebDAV、RDP、VNC、Telnet、串口与 EasyTier 组网，加上资源监控与 AI 助手，集于一个原生应用。120 FPS GPU 渲染，免费开源，支持 Windows、macOS 与 Linux。'
   },
   nav: {
+    whatsNew: '新特性',
     connections: '连接',
     performance: '性能',
     features: '功能',
@@ -18,79 +19,110 @@ const zh = {
     language: 'Switch to English'
   },
   hero: {
-    kicker: 'All in One. All Native.',
+    // 中文首屏标题是品牌字标「集大成者」，用专门的衬线字形；副标是它的英文说法，英文版反过来。
+    // 其余标题里用 *星号* 标出加粗的词
     title: ['集大成者'],
-    desc: [
-      '终端、文件、远程桌面、组网与 AI 助手，收于一个原生应用。',
-      'Rust 打造，120 FPS 渲染，Windows、macOS、Linux 全平台可用。'
-    ],
+    kicker: 'All in One. All Native.',
+    desc: '从 SSH、SFTP、RDP、VNC、串口到 EasyTier 组网，再加上 Docker 管理与 AI 助手。Rust 编写，GPU 逐帧绘制，免费开源。',
+    comingSoon: '首个正式版即将发布',
     ctaDownload: '下载 {os} 版',
     ctaDownloadGeneric: '免费下载',
-    ctaGithub: 'GitHub 源码',
-    released: '{version} 现已发布',
-    comingSoon: '首个正式版即将发布',
-    meta: '免费开源 · x64 与 ARM64 原生构建',
-    screenshotAlt: 'WinSSH Pro 界面：主机列表、SSH 终端、资源监控与 SFTP 文件面板'
+    ctaGithub: 'GitHub 源码'
   },
-  protocols: {
-    ssh: 'SSH',
-    sftp: 'SFTP',
-    ftp: 'FTP',
-    s3: 'S3',
-    webdav: 'WebDAV',
-    rdp: 'RDP',
-    vnc: 'VNC',
-    telnet: 'Telnet',
-    serial: '串口',
-    easytier: 'EasyTier',
-    local: '本地终端',
-    wsl: 'WSL'
-  },
-  allInOne: {
-    eyebrow: '集于一身',
-    title: '十种连接，一个窗口。',
-    desc: '从 Linux 服务器到 Windows 桌面，从对象存储到串口设备，每一种连接都在同一个主机列表里管理，在同一排标签页里打开。',
-    groups: [
+  specs: [
+    { label: '内核', value: 'Rust + GPUI' },
+    { label: '渲染', value: '120 FPS / 8.3 ms' },
+    { label: '平台', value: 'Windows · macOS · Linux' },
+    { label: '许可', value: 'Apache-2.0 开源' }
+  ],
+  overview: {
+    fig: '工作台总览',
+    meta: '{w} × {h} px · 实机截图',
+    alt: 'WinSSH Pro 界面：主机列表、SSH 终端、资源监控与 SFTP 文件面板',
+    // 顺序与 Overview.tsx 里的图钉坐标一一对应
+    pins: [
+      { title: '主机列表', desc: '分组、标签与协议徽标，悬停即可直连。' },
+      { title: 'GPU 终端', desc: 'alacritty 内核逐帧绘制，支持四宫格分屏。' },
+      { title: '资源监控', desc: '连上即采集，服务器无需安装代理。' },
       {
-        key: 'shell',
-        title: '终端',
-        desc: '远程与本地 Shell，跑在同一套终端内核上。',
-        items: ['SSH', 'Telnet', '串口', '本地终端', 'WSL']
+        title: '会话侧栏',
+        desc: '监控、Docker、转发、历史与 AI 助手，一栏切换。',
+        badge: 'v0.1.0'
       },
-      {
-        key: 'files',
-        title: '文件',
-        desc: '服务器、网盘与对象存储，用同一个文件面板浏览。',
-        items: ['SFTP', 'FTP / FTPS', 'WebDAV', 'S3']
-      },
-      {
-        key: 'desktop',
-        title: '桌面',
-        desc: 'Windows 与 Linux 图形桌面，直接在标签页里操作。',
-        items: ['RDP', 'VNC']
-      },
-      {
-        key: 'network',
-        title: '网络',
-        desc: '组网、转发与代理，让难连的主机也能连上。',
-        items: ['EasyTier 组网', '端口转发', 'SOCKS5 代理']
-      }
+      { title: 'SFTP 双栏', desc: '跟随终端当前目录，拖拽即传。' }
     ]
   },
+  whatsNew: {
+    fig: 'v0.1 新特性',
+    title: ['新版把*容器*，', '也接进了窗口。'],
+    desc: '经现有 SSH 会话接上 Docker Engine API，服务器不必额外开放端口。',
+    rows: [
+      { label: '接入', value: '复用 SSH 会话，直连 Engine API' },
+      { label: '容器', value: '概览 · 文件 · 日志 · 终端' },
+      { label: 'Swarm', value: '服务 · 节点 · 任务 · 扩缩容' }
+    ],
+    dockerAlt: 'Docker 容器详情与流式日志',
+    vault: {
+      title: '凭据保险箱',
+      desc: '账号密码、SSH 私钥、API 令牌分档存放，新建主机时一键取用。只存在本机。',
+      alt: '凭据保险箱：分类与凭据卡片'
+    },
+    themes: {
+      title: '21 套内置主题',
+      desc: '设置里随手切换界面主题。终端另有 {count} 套精调配色，都列在下面。'
+    },
+    wsl: {
+      title: 'WSL 与远程桌面',
+      desc: 'WSL 会话用上了和 SSH 相同的文件栏与监控，RDP 远端声音可在本地播放。',
+      rows: [
+        { label: 'v0.1.0', value: '右侧会话侧栏 · Swarm 支持' },
+        { label: 'v0.1.1', value: 'WSL 文件管理栏 · RDP 远端声音' },
+        { label: 'v0.1.2', value: 'WSL 资源监控 · CPU 每核环形图' }
+      ]
+    }
+  },
+  connections: {
+    title: '一张表，装下*所有连接*。',
+    portNote: '左上角：默认端口',
+    local: '本机',
+    groups: [
+      { key: 'shell', title: '终端', desc: '远程与本地 Shell，跑在同一套终端内核上。' },
+      { key: 'files', title: '文件', desc: '服务器、网盘与对象存储，用同一个文件面板浏览。' },
+      { key: 'desktop', title: '桌面', desc: 'Windows 与 Linux 图形桌面，直接在标签页里操作。' },
+      { key: 'network', title: '网络', desc: '组网、转发与代理，让难连的主机也能连上。' }
+    ],
+    names: {
+      ssh: 'Secure Shell',
+      telnet: 'Telnet',
+      serial: '串口',
+      local: '本地终端',
+      wsl: 'WSL 发行版',
+      sftp: 'SFTP 文件传输',
+      ftp: 'FTP / FTPS',
+      webdav: 'WebDAV',
+      s3: 'S3 对象存储',
+      rdp: 'RDP 远程桌面',
+      vnc: 'VNC 远程桌面',
+      easytier: 'EasyTier 组网'
+    },
+    extra: '另有端口转发（-L / -R / -D）、SOCKS5 代理与 ProxyJump 跳板，可全局配置，也可按主机单独指定。'
+  },
   performance: {
-    eyebrow: '原生性能',
-    title: ['每秒 120 帧，', '每帧 8.3 毫秒。'],
-    desc: 'WinSSH Pro 用 Rust 编写，界面基于 Zed 团队开源的 GPUI 框架，由 GPU 直接绘制。没有浏览器内核，也没有 DOM；渲染以 120 FPS 为目标，每一帧只有 8.3 毫秒的预算。',
-    second: '1 秒',
-    frames: '120 帧',
-    frame: '每帧 8.3 ms',
+    fig: '帧预算',
+    title: '每秒 *120* 帧，每帧 *8.3* 毫秒。',
+    desc: 'WinSSH Pro 用 Rust 编写，界面基于 Zed 团队开源的 GPUI 框架，由 GPU 直接绘制。没有浏览器内核，也没有 DOM。',
+    frameLabel: '1 帧 = 8.3 ms',
+    stats: [
+      { value: '120 FPS', label: '渲染目标，界面由 GPU 直接绘制' },
+      { value: '8.3 ms', label: '每一帧的全部预算' },
+      { value: '0', label: '浏览器内核与 DOM，一个都没有' }
+    ],
     gpuTitle: '各平台原生图形接口',
     stackTitle: '构建于',
     fpsTip: '想亲眼看看？在「设置 → 通用」中打开帧率监视器。'
   },
   features: {
-    eyebrow: '功能',
-    title: '不止是全，更要好用。',
+    title: '不止是全，*更要好用*。',
     desc: '每一种能力都按专业工具的标准打磨，而不是凑数的附属功能。',
     chapters: {
       terminal: {
@@ -201,8 +233,7 @@ const zh = {
     schemeHint: '点击切换，均为应用内置配色'
   },
   more: {
-    eyebrow: '细节',
-    title: '还有很多细节。',
+    title: '还有很多*细节*。',
     items: [
       {
         icon: 'key',
@@ -247,8 +278,7 @@ const zh = {
     ]
   },
   download: {
-    eyebrow: '下载',
-    title: '免费下载，开箱即用。',
+    title: '免费开源，*开箱即用*。',
     desc: '支持 Windows、macOS 与 Linux，每个平台都提供 x64 与 ARM64 原生版本。',
     recommended: '为你推荐',
     other: '全部平台',
@@ -284,8 +314,7 @@ const zh = {
     noAsset: '该平台暂无安装包'
   },
   changelog: {
-    eyebrow: '更新日志',
-    title: '一直在变好。',
+    title: '一直在*变好*。',
     desc: '每一个版本的变化，都记录在这里。',
     empty: '还没有发布记录，首个版本即将到来。',
     error: '暂时无法获取更新日志。',
@@ -298,8 +327,6 @@ const zh = {
   footer: {
     tagline: '集大成者',
     desc: '原生跨平台的 SSH 与远程连接工作台。',
-    product: '产品',
-    community: '社区',
     repo: '源代码',
     issues: '问题反馈',
     releases: '发行版本',
@@ -318,6 +345,7 @@ const en: Dict = {
       'WinSSH Pro is built in Rust: SSH, SFTP, FTP, S3, WebDAV, RDP, VNC, Telnet, serial and EasyTier mesh networking, plus server monitoring and an AI assistant, in one native app. 120 FPS GPU rendering. Free and open source for Windows, macOS and Linux.'
   },
   nav: {
+    whatsNew: 'What’s new',
     connections: 'Connections',
     performance: 'Performance',
     features: 'Features',
@@ -329,79 +357,121 @@ const en: Dict = {
     language: '切换到中文'
   },
   hero: {
+    title: ['All in *One*.', 'All *Native*.'],
     kicker: '集大成者',
-    title: ['All in One.', 'All Native.'],
-    desc: [
-      'Terminal, files, remote desktops, mesh networking and an AI assistant, gathered into one native app.',
-      'Built in Rust, rendered at 120 FPS, on Windows, macOS and Linux.'
-    ],
+    desc: 'SSH, SFTP, RDP, VNC, serial and EasyTier mesh networking, plus Docker management and an AI assistant. Written in Rust, drawn by your GPU, free and open source.',
+    comingSoon: 'First release coming soon',
     ctaDownload: 'Download for {os}',
     ctaDownloadGeneric: 'Download free',
-    ctaGithub: 'View on GitHub',
-    released: '{version} is out',
-    comingSoon: 'First release coming soon',
-    meta: 'Free & open source · native x64 and ARM64 builds',
-    screenshotAlt: 'WinSSH Pro: host list, SSH terminal, resource monitor and SFTP file panel'
+    ctaGithub: 'View on GitHub'
   },
-  protocols: {
-    ssh: 'SSH',
-    sftp: 'SFTP',
-    ftp: 'FTP',
-    s3: 'S3',
-    webdav: 'WebDAV',
-    rdp: 'RDP',
-    vnc: 'VNC',
-    telnet: 'Telnet',
-    serial: 'Serial',
-    easytier: 'EasyTier',
-    local: 'Local shell',
-    wsl: 'WSL'
-  },
-  allInOne: {
-    eyebrow: 'All in one',
-    title: 'Ten protocols. One window.',
-    desc: 'From Linux servers to Windows desktops, from object storage to serial consoles, every connection lives in the same host list and opens in the same row of tabs.',
-    groups: [
+  specs: [
+    { label: 'Core', value: 'Rust + GPUI' },
+    { label: 'Rendering', value: '120 FPS / 8.3 ms' },
+    { label: 'Platforms', value: 'Windows · macOS · Linux' },
+    { label: 'License', value: 'Apache-2.0' }
+  ],
+  overview: {
+    fig: 'Workspace overview',
+    meta: '{w} × {h} px · real screenshot',
+    alt: 'WinSSH Pro: host list, SSH terminal, resource monitor and SFTP file panel',
+    pins: [
+      { title: 'Host list', desc: 'Groups, tags and protocol badges. Hover a row to connect.' },
       {
-        key: 'shell',
-        title: 'Shells',
-        desc: 'Remote and local shells on the same terminal core.',
-        items: ['SSH', 'Telnet', 'Serial', 'Local shell', 'WSL']
+        title: 'GPU terminal',
+        desc: 'The alacritty core, drawn frame by frame, with a four-way split.'
       },
+      {
+        title: 'Resource monitor',
+        desc: 'Metrics from the moment you connect. No agent on the server.'
+      },
+      {
+        title: 'Session sidebar',
+        desc: 'Monitoring, Docker, forwarding, history and the AI assistant in one rail.',
+        badge: 'v0.1.0'
+      },
+      { title: 'SFTP panes', desc: 'Follows the terminal’s working directory. Drag to transfer.' }
+    ]
+  },
+  whatsNew: {
+    fig: 'New in v0.1',
+    title: ['*Containers* now live', 'in the same window.'],
+    desc: 'It talks to the Docker Engine API over your existing SSH session, so the server exposes no extra port.',
+    rows: [
+      { label: 'Access', value: 'Rides the SSH session to the Engine API' },
+      { label: 'Containers', value: 'Overview · Files · Logs · Terminal' },
+      { label: 'Swarm', value: 'Services · Nodes · Tasks · Scaling' }
+    ],
+    dockerAlt: 'Docker container details with streaming logs',
+    vault: {
+      title: 'Credential vault',
+      desc: 'Account passwords, SSH private keys and API tokens filed by kind. Pick one when you create a host. Stored only on this machine.',
+      alt: 'Credential vault: categories and credential cards'
+    },
+    themes: {
+      title: '21 built-in themes',
+      desc: 'Switch the interface theme in Settings. The terminal ships {count} tuned color schemes of its own, all shown below.'
+    },
+    wsl: {
+      title: 'WSL and remote desktop',
+      desc: 'WSL sessions get the same file panel and monitor as SSH, and RDP plays remote audio locally.',
+      rows: [
+        { label: 'v0.1.0', value: 'Session sidebar · Swarm support' },
+        { label: 'v0.1.1', value: 'WSL file panel · RDP remote audio' },
+        { label: 'v0.1.2', value: 'WSL resource monitor · Per-core CPU rings' }
+      ]
+    }
+  },
+  connections: {
+    title: 'One table for *every connection*.',
+    portNote: 'Top left: default port',
+    local: 'local',
+    groups: [
+      { key: 'shell', title: 'Shells', desc: 'Remote and local shells on the same terminal core.' },
       {
         key: 'files',
         title: 'Files',
-        desc: 'Servers, network drives and object storage in one file panel.',
-        items: ['SFTP', 'FTP / FTPS', 'WebDAV', 'S3']
+        desc: 'Servers, network drives and object storage in one file panel.'
       },
-      {
-        key: 'desktop',
-        title: 'Desktops',
-        desc: 'Windows and Linux desktops, right inside a tab.',
-        items: ['RDP', 'VNC']
-      },
+      { key: 'desktop', title: 'Desktops', desc: 'Windows and Linux desktops, right inside a tab.' },
       {
         key: 'network',
         title: 'Networks',
-        desc: 'Mesh, forwarding and proxies for the hosts that are hard to reach.',
-        items: ['EasyTier mesh', 'Port forwarding', 'SOCKS5 proxy']
+        desc: 'Mesh, forwarding and proxies for the hosts that are hard to reach.'
       }
-    ]
+    ],
+    names: {
+      ssh: 'Secure Shell',
+      telnet: 'Telnet',
+      serial: 'Serial port',
+      local: 'Local shell',
+      wsl: 'WSL distros',
+      sftp: 'SFTP file transfer',
+      ftp: 'FTP / FTPS',
+      webdav: 'WebDAV',
+      s3: 'S3 object storage',
+      rdp: 'RDP remote desktop',
+      vnc: 'VNC remote desktop',
+      easytier: 'EasyTier mesh'
+    },
+    extra: 'Plus port forwarding (-L / -R / -D), SOCKS5 proxies and ProxyJump hosts, set globally or per host.'
   },
   performance: {
-    eyebrow: 'Native performance',
-    title: ['120 frames a second.', '8.3 ms a frame.'],
-    desc: 'WinSSH Pro is written in Rust on GPUI, the open-source UI framework from the Zed team, and drawn directly by your GPU. No browser engine, no DOM. Rendering targets 120 FPS, which leaves each frame a budget of 8.3 ms.',
-    second: '1 second',
-    frames: '120 frames',
-    frame: '8.3 ms per frame',
+    fig: 'Frame budget',
+    title: '*120* frames a second. *8.3* ms a frame.',
+    desc: 'WinSSH Pro is written in Rust on GPUI, the open-source UI framework from the Zed team, and drawn directly by your GPU. No browser engine, no DOM.',
+    frameLabel: '1 frame = 8.3 ms',
+    stats: [
+      { value: '120 FPS', label: 'Render target, drawn directly by your GPU' },
+      { value: '8.3 ms', label: 'The entire budget for one frame' },
+      { value: '0', label: 'Browser engines and DOM nodes involved' }
+    ],
     gpuTitle: 'Native graphics on every platform',
     stackTitle: 'Built on',
     fpsTip: 'See it for yourself: turn on the frame-rate monitor in Settings → General.'
   },
   features: {
-    eyebrow: 'Features',
-    title: 'Complete is the start. Polished is the point.',
+    title: 'Complete is the start. *Polished* is the point.',
     desc: 'Every capability is held to the standard of a dedicated professional tool, not tacked on to fill a checklist.',
     chapters: {
       terminal: {
@@ -512,8 +582,7 @@ const en: Dict = {
     schemeHint: 'Click to switch. All ship with the app.'
   },
   more: {
-    eyebrow: 'Details',
-    title: 'And all the details.',
+    title: 'And all the *details*.',
     items: [
       {
         icon: 'key',
@@ -558,8 +627,7 @@ const en: Dict = {
     ]
   },
   download: {
-    eyebrow: 'Download',
-    title: 'Free to download. Ready to go.',
+    title: 'Free and open source. *Ready to go*.',
     desc: 'Available for Windows, macOS and Linux, with native x64 and ARM64 builds for every platform.',
     recommended: 'Recommended for you',
     other: 'All platforms',
@@ -596,8 +664,7 @@ const en: Dict = {
     noAsset: 'No build for this platform yet'
   },
   changelog: {
-    eyebrow: 'Changelog',
-    title: 'Always getting better.',
+    title: 'Always getting *better*.',
     desc: 'Every release, and what changed.',
     empty: 'No releases yet. The first one is on its way.',
     error: 'Couldn’t load the changelog right now.',
@@ -610,8 +677,6 @@ const en: Dict = {
   footer: {
     tagline: 'All in One. All Native.',
     desc: 'The native, cross-platform SSH and remote workspace.',
-    product: 'Product',
-    community: 'Community',
     repo: 'Source code',
     issues: 'Issues',
     releases: 'Releases',

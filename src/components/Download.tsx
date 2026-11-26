@@ -1,4 +1,4 @@
-import { ArrowDownToLine, ArrowUpRight, Github, Info, Loader2, Rocket } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, Github, Info } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -16,7 +16,7 @@ import {
   type Platform,
   type Release
 } from '../lib/github'
-import { OsIcon, Reveal, SectionHeading } from './ui'
+import { Heading, OsIcon, Reveal, Section } from './ui'
 
 const PLATFORMS: Platform[] = ['windows', 'macos', 'linux']
 
@@ -47,37 +47,29 @@ function Recommended({ build }: { build: Build }) {
   const { t } = useLanguage()
   const { archLabel, kindLabel } = useLabels()
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-sky-400/20 bg-gradient-to-br from-sky-500/[0.12] via-blue-600/[0.06] to-violet-600/[0.1] p-6 sm:p-8">
-      <div
-        aria-hidden
-        className="absolute -right-20 -top-24 size-72 rounded-full bg-sky-400/20 blur-3xl"
-      />
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-5">
-          <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.06]">
-            <OsIcon platform={build.platform} className="size-7 text-white" />
-          </span>
-          <div>
-            <p className="text-xs font-medium text-sky-300">{t.download.recommended}</p>
-            <p className="mt-1 text-2xl font-semibold tracking-tight text-white">
-              {PLATFORM_NAMES[build.platform]} · {archLabel(build)}
-            </p>
-            <p className="mt-1 text-sm text-slate-400">
-              {kindLabel(build)} · {formatBytes(build.asset.size)}
-            </p>
-          </div>
+    <div className="border border-signal/70 px-5 py-5 sm:px-7 sm:py-6">
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+        <OsIcon platform={build.platform} className="size-8 text-ink-strong" />
+        <div className="min-w-0 flex-1 basis-64">
+          <p className="font-mono text-xs text-signal">{t.download.recommended}</p>
+          <p className="mt-1 text-2xl font-medium tracking-tight text-ink-strong">
+            {PLATFORM_NAMES[build.platform]} · {archLabel(build)}
+          </p>
+          <p className="mt-1 truncate font-mono text-xs text-ink-dim" title={build.asset.name}>
+            {kindLabel(build)} · {formatBytes(build.asset.size)} · {build.asset.name}
+          </p>
         </div>
         <a
           href={build.url}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-7 text-sm font-semibold text-ink-950 shadow-[0_10px_40px_-10px_rgba(56,189,248,0.7)] transition-[background-color,transform] hover:-translate-y-px hover:bg-sky-50"
+          className="inline-flex h-12 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xs bg-signal px-6 text-[15px] font-bold text-signal-ink transition-[filter,transform] hover:brightness-110 active:translate-y-px"
         >
           <ArrowDownToLine className="size-4" />
           {t.nav.downloadCta}
         </a>
       </div>
       {build.platform === 'macos' && (
-        <p className="relative mt-6 flex items-start gap-2 border-t border-white/[0.08] pt-5 text-xs leading-relaxed text-slate-400">
-          <Info className="mt-px size-3.5 shrink-0" />
+        <p className="mt-5 flex items-start gap-2 border-t border-rule pt-4 text-xs leading-relaxed text-ink-dim">
+          <Info className="mt-px size-3.5 shrink-0" strokeWidth={1.5} />
           {t.download.macTip}
         </p>
       )}
@@ -85,7 +77,7 @@ function Recommended({ build }: { build: Build }) {
   )
 }
 
-function PlatformCard({ platform, builds }: { platform: Platform; builds: Build[] }) {
+function PlatformColumn({ platform, builds }: { platform: Platform; builds: Build[] }) {
   const { t } = useLanguage()
   const { archLabel, kindLabel } = useLabels()
   // Mac 先列 Apple 芯片，其余平台先列 x64；同架构内按安装方式排序
@@ -95,33 +87,36 @@ function PlatformCard({ platform, builds }: { platform: Platform; builds: Build[
     (a, b) => archRank(a) - archRank(b) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind)
   )
   return (
-    <div className="flex h-full flex-col rounded-3xl border border-white/[0.07] bg-white/[0.02] p-6">
+    <div className="flex h-full flex-col bg-sheet px-5 pb-7 pt-7 sm:px-8">
       <div className="flex items-center gap-3">
-        <OsIcon platform={platform} className="size-5 text-slate-200" />
-        <h3 className="text-lg font-semibold text-white">{PLATFORM_NAMES[platform]}</h3>
+        <OsIcon platform={platform} className="size-5 text-ink-soft" />
+        <h3 className="text-[1.75rem] font-medium leading-tight text-ink-strong">
+          {PLATFORM_NAMES[platform]}
+        </h3>
       </div>
-      <p className="mt-1.5 text-xs text-slate-500">{t.download.requirements[platform]}</p>
-      <ul className="mt-5 flex-1 space-y-1">
+      <p className="mt-1.5 text-[13px] text-ink-dim">{t.download.requirements[platform]}</p>
+      <ul className="mt-5">
         {sorted.length === 0 && (
-          <li className="py-2 text-sm text-slate-500">{t.download.noAsset}</li>
+          <li className="border-y border-rule py-3 text-sm text-ink-dim">{t.download.noAsset}</li>
         )}
         {sorted.map((build) => (
-          <li key={build.asset.name}>
+          <li key={build.asset.name} className="border-t border-rule last:border-b">
             <a
               href={build.url}
               title={build.asset.name}
-              className="group -mx-3 flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-white/[0.05]"
+              className="group flex min-h-11 items-center gap-3 py-2 text-sm text-ink transition-colors hover:text-signal"
             >
               <span className="min-w-0 flex-1">
-                <span className="block text-sm text-slate-200">
-                  {kindLabel(build)}
-                  <span className="ml-2 text-xs text-slate-500">{archLabel(build)}</span>
-                </span>
+                {kindLabel(build)}
+                <span className="ml-2 font-mono text-xs text-ink-dim">{archLabel(build)}</span>
               </span>
-              <span className="font-mono text-xs text-slate-500">
+              <span className="font-mono text-xs text-ink-dim">
                 {formatBytes(build.asset.size)}
               </span>
-              <ArrowDownToLine className="size-4 text-slate-500 transition-colors group-hover:text-sky-300" />
+              <ArrowDownToLine
+                className="size-4 text-ink-dim transition-colors group-hover:text-signal"
+                strokeWidth={1.5}
+              />
             </a>
           </li>
         ))}
@@ -130,137 +125,128 @@ function PlatformCard({ platform, builds }: { platform: Platform; builds: Build[
   )
 }
 
-function ReleaseDownloads({ release }: { release: Release }) {
+function ReleaseMeta({ release }: { release: Release }) {
   const { t, lang } = useLanguage()
-  const system = useDetectedSystem()
-  const builds = buildsOf(release)
-  const recommended = system ? recommendedBuild(builds, system.platform, system.arch) : null
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-slate-400">
-        <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-200">
-          {release.tag_name}
-        </span>
-        <span>{fmt(t.download.publishedOn, { date: formatDate(release.published_at, lang) })}</span>
-        <a
-          href={release.html_url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sky-300 hover:text-sky-200"
-        >
-          {t.download.releaseNotes}
-          <ArrowUpRight className="size-3.5" />
-        </a>
-      </div>
-
-      {recommended && (
-        <Reveal className="pt-6">
-          <Recommended build={recommended} />
-        </Reveal>
-      )}
-
-      <div className="grid gap-4 pt-2 md:grid-cols-3">
-        {PLATFORMS.map((platform, index) => (
-          <Reveal key={platform} delay={index * 0.06}>
-            <PlatformCard
-              platform={platform}
-              builds={builds.filter((build) => build.platform === platform)}
-            />
-          </Reveal>
-        ))}
-      </div>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-ink-dim">
+      <span className="text-ink-strong">{release.tag_name}</span>
+      <span>{fmt(t.download.publishedOn, { date: formatDate(release.published_at, lang) })}</span>
+      <a
+        href={release.html_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex h-11 items-center gap-1 text-signal hover:underline"
+      >
+        {t.download.releaseNotes}
+        <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
+      </a>
     </div>
   )
 }
 
-function Notice({
-  icon,
-  title,
-  desc,
-  cta
-}: {
-  icon: ReactNode
-  title?: string
-  desc: string
-  cta?: boolean
-}) {
-  const { t } = useLanguage()
+/** 通栏的表格行：下载列表和各种占位状态都用它收尾，保证区块下沿始终有一条线 */
+function Band({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className="mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-white/[0.07] bg-white/[0.02] px-6 py-12 text-center sm:px-12">
-      <span className="flex size-12 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300">
-        {icon}
-      </span>
-      {title && <h3 className="mt-6 text-xl font-semibold text-white">{title}</h3>}
-      <p className="mt-3 text-balance text-sm leading-relaxed text-slate-400">{desc}</p>
-      {cta && (
-        <a
-          href={REPO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-ink-950 transition-colors hover:bg-sky-50"
-        >
-          <Github className="size-4" />
-          {t.download.empty.cta}
-        </a>
-      )}
-      <div className="mt-8 flex items-center gap-4 text-slate-500">
-        {PLATFORMS.map((platform) => (
-          <OsIcon key={platform} platform={platform} className="size-4" />
-        ))}
-      </div>
-    </div>
+    <div className={`-mx-5 mt-10 border-y border-rule sm:-mx-8 ${className}`}>{children}</div>
   )
 }
+
+function Skeleton() {
+  return (
+    <Band className="grid gap-px bg-rule md:grid-cols-3">
+      {PLATFORMS.map((platform) => (
+        <div key={platform} className="bg-sheet px-5 py-7 sm:px-8" aria-hidden>
+          <div className="h-8 w-32 animate-pulse bg-white/[0.06]" />
+          <div className="mt-3 h-3 w-40 animate-pulse bg-white/[0.04]" />
+          <div className="mt-6 space-y-3">
+            <div className="h-9 animate-pulse bg-white/[0.04]" />
+            <div className="h-9 animate-pulse bg-white/[0.04]" />
+          </div>
+        </div>
+      ))}
+    </Band>
+  )
+}
+
+function Notice({ title, desc, children }: { title?: string; desc: string; children: ReactNode }) {
+  return (
+    <Band className="px-5 py-12 sm:px-8">
+      {title && <h3 className="text-xl font-medium text-ink-strong">{title}</h3>}
+      <p className="mt-2 max-w-xl text-pretty text-sm leading-relaxed text-ink-dim">{desc}</p>
+      <div className="mt-6">{children}</div>
+    </Band>
+  )
+}
+
+const GHOST_BUTTON =
+  'inline-flex h-11 items-center gap-2 rounded-xs border border-[#3a4250] px-5 text-sm text-ink transition-colors hover:border-signal hover:text-signal'
 
 export function Download() {
   const { t } = useLanguage()
   const releases = useReleases()
+  const system = useDetectedSystem()
   const latest = releases.status === 'ready' ? latestRelease(releases.data) : null
+  const builds = buildsOf(latest)
+  const recommended =
+    latest && system ? recommendedBuild(builds, system.platform, system.arch) : null
 
   return (
-    <section id="download" className="relative py-28 sm:py-36">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute left-1/2 top-24 h-[30rem] w-[60rem] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(59,130,246,0.14),transparent)]"
-      />
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow={t.download.eyebrow}
-          title={t.download.title}
-          desc={t.download.desc}
-        />
-        <div className="mt-14">
-          {releases.status === 'loading' && (
-            <Notice icon={<Loader2 className="size-5 animate-spin" />} desc={t.download.loading} />
+    <Section id="download" flush>
+      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
+        <div>
+          <Heading>{t.download.title}</Heading>
+          <p className="mt-4 max-w-xl text-pretty text-[15px] leading-[1.8] text-ink-dim">
+            {t.download.desc}
+          </p>
+        </div>
+        {latest && <ReleaseMeta release={latest} />}
+      </div>
+
+      {releases.status === 'loading' && (
+        <>
+          <p className="sr-only" role="status">
+            {t.download.loading}
+          </p>
+          <Skeleton />
+        </>
+      )}
+
+      {releases.status === 'error' && (
+        <Notice desc={t.download.error}>
+          <a href={RELEASES_URL} target="_blank" rel="noopener noreferrer" className={GHOST_BUTTON}>
+            <Github className="size-4" strokeWidth={1.5} />
+            GitHub Releases
+          </a>
+        </Notice>
+      )}
+
+      {releases.status === 'ready' && !latest && (
+        <Notice title={t.download.empty.title} desc={t.download.empty.desc}>
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className={GHOST_BUTTON}>
+            <Github className="size-4" strokeWidth={1.5} />
+            {t.download.empty.cta}
+          </a>
+        </Notice>
+      )}
+
+      {latest && (
+        <>
+          {recommended && (
+            <Reveal className="mt-9">
+              <Recommended build={recommended} />
+            </Reveal>
           )}
-          {releases.status === 'error' && (
-            <div className="text-center">
-              <p className="text-sm text-slate-400">{t.download.error}</p>
-              <a
-                href={RELEASES_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex h-11 items-center gap-2 rounded-full border border-white/12 px-6 text-sm text-slate-200 hover:bg-white/[0.06]"
-              >
-                <Github className="size-4" />
-                GitHub Releases
-              </a>
-            </div>
-          )}
-          {releases.status === 'ready' &&
-            (latest ? (
-              <ReleaseDownloads release={latest} />
-            ) : (
-              <Notice
-                icon={<Rocket className="size-5" />}
-                title={t.download.empty.title}
-                desc={t.download.empty.desc}
-                cta
+          <Band className="grid gap-px bg-rule md:grid-cols-3">
+            {PLATFORMS.map((platform) => (
+              <PlatformColumn
+                key={platform}
+                platform={platform}
+                builds={builds.filter((build) => build.platform === platform)}
               />
             ))}
-        </div>
-      </div>
-    </section>
+          </Band>
+        </>
+      )}
+    </Section>
   )
 }

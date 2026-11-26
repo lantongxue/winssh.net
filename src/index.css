@@ -1,8 +1,8 @@
-@import '@fontsource-variable/inter';
+@import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/jetbrains-mono';
 @import 'tailwindcss';
 
-/* 「集大成者」四个字的字形子集（Noto Serif SC 取 wght=900 后用 fonttools 子集化，SIL OFL 1.1），只给 Hero 与页脚用 */
+/* 「集大成者」四个字的字形子集（Noto Serif SC 取 wght=900 后用 fonttools 子集化，SIL OFL 1.1），给首屏标题与页脚用 */
 @font-face {
   font-family: 'WinSSH Wordmark';
   src: url('./assets/fonts/wordmark-serif.woff2') format('woff2');
@@ -11,32 +11,36 @@
 }
 
 @theme {
+  /* 拉丁字母用 Space Grotesk，中文回落到系统黑体；标题的细体靠系统字体自带的 Light 字重 */
   --font-sans:
-    'Inter Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI', 'Microsoft YaHei',
-    'Noto Sans CJK SC', 'Source Han Sans SC', ui-sans-serif, system-ui, sans-serif;
+    'Space Grotesk Variable', 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC',
     'Microsoft YaHei', monospace;
   --font-wordmark: 'WinSSH Wordmark', 'Songti SC', 'STSong', 'Noto Serif CJK SC', serif;
 
-  /* 取自应用图标：深海军蓝底 + 青 → 蓝 → 紫的霓虹渐变 */
-  --color-ink-950: #030712;
-  --color-ink-900: #050d1f;
-  --color-ink-800: #07132b;
-  --color-ink-700: #0e2856;
-  --color-brand-cyan: #38bdf8;
-  --color-brand-blue: #3b82f6;
-  --color-brand-violet: #8b5cf6;
-  --color-brand-purple: #a855f7;
-  /* 极客升级：电光青 + 磷光绿，用于终端提示符、HUD 与霓虹描边 */
-  --color-neon: #22d3ee;
-  --color-neon-soft: #67e8f9;
-  --color-phosphor: #4ade80;
+  /* 图纸两侧的竖线和十字标记，只在视口比图纸宽时出现 */
+  --breakpoint-sheet: 84rem;
+
+  /* 蓝图：石墨底、发丝线、一种信号橙。整页只用这一个强调色 */
+  --color-sheet: #0b0d11;
+  --color-sheet-raised: #12151b;
+  --color-rule: #262c36;
+  --color-rule-strong: #2f3643;
+  --color-tick: #5d6777;
+  --color-ink: #e9edf3;
+  --color-ink-strong: #f3f6fa;
+  --color-ink-soft: #c3cad5;
+  --color-ink-dim: #9aa4b2;
+  --color-signal: #ff7a3d;
+  --color-signal-ink: #14100c;
 
   --animate-flow: flow 2.8s linear infinite;
-  --animate-fill: frame-fill 1s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
   --animate-blink: blink 1.06s step-end infinite;
+  --animate-pin: pin-ping 2.6s ease-out infinite;
+  --animate-playhead: playhead 8s linear infinite;
+  --animate-panel-in: panel-in 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 
   @keyframes flow {
     to {
@@ -44,24 +48,37 @@
     }
   }
 
-  @keyframes frame-fill {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
-    to {
-      clip-path: inset(0 0 0 0);
-    }
-  }
-
-  @keyframes marquee {
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
   @keyframes blink {
     50% {
       opacity: 0;
+    }
+  }
+
+  @keyframes pin-ping {
+    0% {
+      box-shadow: 0 0 0 0 var(--color-signal);
+    }
+    70% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+    100% {
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  @keyframes playhead {
+    from {
+      left: 0;
+    }
+    to {
+      left: 100%;
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
     }
   }
 }
@@ -74,8 +91,13 @@
   }
 
   body {
-    background-color: var(--color-ink-950);
-    color: #e2e8f0;
+    background-color: var(--color-sheet);
+    /* 坐标纸：48px 一格的细网格，图纸之外更明显，图纸之内被半透明底色压淡 */
+    background-image:
+      linear-gradient(rgb(150 170 210 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(150 170 210 / 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+    color: var(--color-ink);
     overflow-x: hidden;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -84,8 +106,8 @@
   }
 
   ::selection {
-    background-color: rgb(56 189 248 / 0.28);
-    color: #fff;
+    background-color: var(--color-signal);
+    color: var(--color-signal-ink);
   }
 
   /* 应用的终端关闭了连字，示意图里的等宽文字保持一致 */
@@ -96,59 +118,64 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand-cyan);
+    outline: 2px solid var(--color-signal);
     outline-offset: 3px;
-    border-radius: 6px;
   }
 }
 
-@utility text-gradient-brand {
-  background-image: linear-gradient(
-    100deg,
-    var(--color-brand-cyan) 0%,
-    var(--color-brand-blue) 45%,
-    var(--color-brand-violet) 85%,
-    var(--color-brand-purple) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility text-gradient-ceramic {
-  background-image: linear-gradient(180deg, #ffffff 0%, #e2e8f0 55%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@utility hairline {
-  border-color: rgb(148 163 184 / 0.12);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  ::before,
-  ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* GitHub 生成的发行说明（Markdown） */
 @layer components {
+  /* 图纸横线与两侧竖线交点上的十字标记 */
+  .crosshair {
+    position: absolute;
+    top: -9px;
+    width: 17px;
+    height: 17px;
+    pointer-events: none;
+  }
+
+  .crosshair::before,
+  .crosshair::after {
+    content: '';
+    position: absolute;
+    background: var(--color-signal);
+  }
+
+  .crosshair::before {
+    left: 8px;
+    top: 0;
+    width: 1px;
+    height: 17px;
+  }
+
+  .crosshair::after {
+    left: 0;
+    top: 8px;
+    width: 17px;
+    height: 1px;
+  }
+
+  /* 一秒的标尺：细刻度每格一帧（共 120 格），粗刻度每 100 ms 一道 */
+  .frame-ruler {
+    background-image:
+      repeating-linear-gradient(90deg, var(--color-tick) 0 1px, transparent 1px 10%),
+      repeating-linear-gradient(90deg, #333b48 0 1px, transparent 1px 0.8333%);
+    background-size:
+      100% 100%,
+      100% 50%;
+    background-position:
+      0 0,
+      0 100%;
+    background-repeat: no-repeat;
+  }
+
+  /* GitHub 生成的发行说明（Markdown） */
   .prose-release h1,
   .prose-release h2,
   .prose-release h3 {
     margin: 1.25rem 0 0.5rem;
     font-size: 0.875rem;
-    font-weight: 600;
-    color: #e2e8f0;
+    font-weight: 500;
+    color: var(--color-ink-strong);
   }
 
   .prose-release > :first-child {
@@ -163,7 +190,7 @@
   .prose-release ol {
     margin: 0.5rem 0;
     padding-left: 1.1rem;
-    list-style: disc;
+    list-style: square;
   }
 
   .prose-release ol {
@@ -175,75 +202,54 @@
   }
 
   .prose-release li::marker {
-    color: #475569;
+    color: var(--color-tick);
   }
 
   .prose-release code {
-    border-radius: 0.3rem;
     background: rgb(255 255 255 / 0.06);
     padding: 0.1rem 0.35rem;
     font-family: var(--font-mono);
     font-size: 0.8em;
-    color: #cbd5e1;
+    color: var(--color-ink-soft);
   }
 
   .prose-release strong {
-    color: #cbd5e1;
-    font-weight: 600;
+    color: var(--color-ink-soft);
+    font-weight: 500;
   }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   极客氛围层：扫描线 + 网格 + 暗角，固定铺满整页，极淡，不抢内容。
-   只在精细指针 / 非减弱动效时启用扫描线漂移。 */
-.geek-atmosphere {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(0deg, rgba(148, 163, 184, 0.028) 0px, rgba(148, 163, 184, 0.028) 1px, transparent 1px, transparent 3px),
-    linear-gradient(rgba(56, 189, 248, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
-  background-size: 100% 3px, 44px 44px, 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 30%, transparent 92%);
-}
-.geek-atmosphere::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 120% 90% at 50% 0%, transparent 55%, rgba(3, 7, 18, 0.55) 100%);
+/* 首屏字标：上半截是实心的瓷白，往下渐淡，像从图纸里浮出来 */
+@utility text-wordmark {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-ink-strong) 0%,
+    var(--color-ink-strong) 42%,
+    rgb(243 246 250 / 0.38) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* 霓虹文字辉光 */
-@utility text-neon {
-  color: var(--color-neon-soft);
-  text-shadow: 0 0 8px rgba(34, 211, 238, 0.55), 0 0 22px rgba(34, 211, 238, 0.25);
+/* 页脚上方的巨幅字标：只剩一层很淡的影子，向下完全隐去 */
+@utility text-wordmark-ghost {
+  background-image: linear-gradient(180deg, rgb(255 255 255 / 0.16), rgb(255 255 255 / 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
-@utility text-phosphor {
-  color: var(--color-phosphor);
-  text-shadow: 0 0 8px rgba(74, 222, 128, 0.5), 0 0 20px rgba(74, 222, 128, 0.22);
-}
-/* 霓虹描边卡片 */
-@utility neon-ring {
-  border: 1px solid rgba(34, 211, 238, 0.22);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.04), 0 0 28px -6px rgba(34, 211, 238, 0.28), inset 0 0 24px -16px rgba(34, 211, 238, 0.4);
-}
-/* 终端光标 */
-@utility cursor-blink {
-  display: inline-block;
-  width: 0.55em;
-  height: 1.05em;
-  margin-left: 0.15em;
-  vertical-align: -0.18em;
-  background: var(--color-neon);
-  box-shadow: 0 0 8px rgba(34, 211, 238, 0.7);
-  animation: blink 1.06s step-end infinite;
-}
-/* 终端提示符 eyebrow */
-@utility prompt-label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  color: var(--color-neon-soft);
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

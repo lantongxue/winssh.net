@@ -30,10 +30,10 @@ export function ScrollToTop() {
           exit={{ opacity: 0, y: reduceMotion ? 0 : 12 }}
           transition={{ duration: 0.2, ease: 'easeOut' }}
           onClick={() => window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })}
-          className="fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center rounded-full border border-white/10 bg-ink-900/80 text-slate-300 shadow-2xl backdrop-blur-xl transition-colors hover:border-white/20 hover:text-white"
+          className="fixed bottom-6 right-6 z-40 flex size-11 items-center justify-center border border-rule-strong bg-sheet/90 text-ink-dim backdrop-blur-md transition-colors hover:border-signal hover:text-signal"
           aria-label={t.footer.backToTop}
         >
-          <ArrowUp className="size-4" />
+          <ArrowUp className="size-4" strokeWidth={1.5} />
         </motion.button>
       )}
     </AnimatePresence>
