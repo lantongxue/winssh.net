@@ -3,6 +3,7 @@ import {
   Bot,
   Container,
   FolderSync,
+  Layers,
   Monitor,
   SquareTerminal,
   Vault,
@@ -12,6 +13,7 @@ import {
 
 export type ChapterKey =
   | 'terminal'
+  | 'group'
   | 'files'
   | 'desktop'
   | 'monitor'
@@ -22,6 +24,7 @@ export type ChapterKey =
 
 export const CHAPTERS: { key: ChapterKey; Icon: LucideIcon }[] = [
   { key: 'terminal', Icon: SquareTerminal },
+  { key: 'group', Icon: Layers },
   { key: 'files', Icon: FolderSync },
   { key: 'desktop', Icon: Monitor },
   { key: 'monitor', Icon: Activity },

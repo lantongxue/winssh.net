@@ -137,6 +137,19 @@ const zh = {
           '本地终端、WSL 发行版与远程会话可同时打开'
         ]
       },
+      group: {
+        tag: '会话组与广播',
+        title: '一次敲键，同步到整组主机。',
+        desc: '把多台主机的会话编成一个会话组，在同一标签页里分屏排布。开启命令广播后，在任意窗格输入的命令会实时同步到组内所有在线主机，批量巡检与发布不再逐台重复。',
+        points: [
+          '会话组与普通单机标签并存，吸纳或拆出会话都不断开 SSH 连接',
+          '命令广播一键开关（⌘⇧B），琥珀色高亮正在接收广播的窗格',
+          '可单独静音某个窗格，或精细勾选参与广播的主机',
+          '自动网格、左右并排、上下叠放多种分屏，单窗格可临时最大化',
+          '高危广播命令执行前轻确认，避免误触同步到全部主机',
+          '右侧监控、Docker 与 SFTP 自动跟随当前焦点窗格'
+        ]
+      },
       files: {
         tag: '文件',
         title: '与终端联动的文件管理。',
@@ -483,6 +496,19 @@ const en: Dict = {
           'In-terminal search with regex and case-sensitive matching',
           'Built-in ZMODEM for rz / sz file transfer inside the terminal',
           'Local shells, WSL distros and remote sessions can be open at the same time'
+        ]
+      },
+      group: {
+        tag: 'Session groups',
+        title: 'Type once, run it across the whole group.',
+        desc: 'Group several host sessions into one dock tab and lay them out side by side. With command broadcast on, anything you type in one pane is sent live to every online host in the group — batch checks and rollouts without repeating yourself per machine.',
+        points: [
+          'Groups live alongside single-host tabs; absorbing or detaching a session never drops the SSH connection',
+          'Toggle command broadcast with ⌘⇧B; participating panes glow amber',
+          'Mute a single pane, or pick exactly which hosts receive the broadcast',
+          'Auto grid, side-by-side or stacked splits, with any pane temporarily maximizable',
+          'A light confirmation before high-risk broadcast commands, to prevent accidental fleet-wide runs',
+          'Monitor, Docker and SFTP on the right follow the focused pane'
         ]
       },
       files: {

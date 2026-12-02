@@ -7,6 +7,7 @@ import { DockerMock } from './mocks/DockerMock'
 import { FilesMock } from './mocks/FilesMock'
 import { MeshMock } from './mocks/MeshMock'
 import { MonitorMock } from './mocks/MonitorMock'
+import { SessionGroupMock } from './mocks/SessionGroupMock'
 import { TerminalMock } from './mocks/TerminalMock'
 import { VaultMock } from './mocks/VaultMock'
 import { Brackets, Heading, Section } from './ui'
@@ -14,6 +15,7 @@ import { Brackets, Heading, Section } from './ui'
 // 每个章节都用代码复刻的真实界面（样式取自 winssh-pro 源码），不再使用实机截图
 const MOCKS: Record<ChapterKey, ComponentType> = {
   terminal: TerminalMock,
+  group: SessionGroupMock,
   files: FilesMock,
   desktop: DesktopMock,
   monitor: MonitorMock,
