@@ -1,5 +1,4 @@
 import { Fragment, type ReactNode } from 'react'
-import type { Crop, Shot } from '../content/screenshots'
 import type { Platform } from '../lib/github'
 
 /** 文案里用 *星号* 标出要加粗的词：标题整体是细体，只有重点词用同一字体的粗体 */
@@ -131,40 +130,6 @@ export function OsIcon({
         WebkitMaskPosition: 'center'
       }}
     />
-  )
-}
-
-/** 按取景框裁切的实机截图。maxHeight 限制高度（rem），按比例反推宽度，竖长的取景框不会撑得过高 */
-export function CroppedShot({
-  shot,
-  alt,
-  maxHeight = 30
-}: {
-  shot: Shot & { crop?: Crop }
-  alt: string
-  maxHeight?: number
-}) {
-  const crop = shot.crop ?? { x: 0, y: 0, w: 1, h: 1 }
-  const ratio = (crop.w * shot.width) / (crop.h * shot.height)
-  return (
-    <div
-      className="relative mx-auto overflow-hidden border border-rule-strong"
-      style={{ aspectRatio: ratio, width: `min(100%, ${maxHeight * ratio}rem)` }}
-    >
-      <img
-        src={shot.src}
-        alt={alt}
-        loading="lazy"
-        width={shot.width}
-        height={shot.height}
-        className="absolute max-w-none"
-        style={{
-          width: `${100 / crop.w}%`,
-          left: `${(-crop.x / crop.w) * 100}%`,
-          top: `${(-crop.y / crop.h) * 100}%`
-        }}
-      />
-    </div>
   )
 }
 

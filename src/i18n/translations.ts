@@ -37,7 +37,6 @@ const zh = {
   ],
   overview: {
     fig: '工作台总览',
-    meta: '{w} × {h} px · 实机截图',
     alt: 'WinSSH Pro 界面：主机列表、SSH 终端、资源监控与 SFTP 文件面板',
     // 顺序与 Overview.tsx 里的图钉坐标一一对应
     pins: [
@@ -373,7 +372,6 @@ const en: Dict = {
   ],
   overview: {
     fig: 'Workspace overview',
-    meta: '{w} × {h} px · real screenshot',
     alt: 'WinSSH Pro: host list, SSH terminal, resource monitor and SFTP file panel',
     pins: [
       { title: 'Host list', desc: 'Hosts organized by group, tag and protocol. Hover a row to connect.' },

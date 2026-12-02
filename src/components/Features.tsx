@@ -1,19 +1,24 @@
 import { useRef, useState, type ComponentType, type KeyboardEvent } from 'react'
 import { CHAPTERS, type ChapterKey } from '../content/chapters'
-import { screenshots } from '../content/screenshots'
 import { useLanguage } from '../i18n/LanguageContext'
 import { AssistantMock } from './mocks/AssistantMock'
 import { DesktopMock } from './mocks/DesktopMock'
+import { DockerMock } from './mocks/DockerMock'
 import { FilesMock } from './mocks/FilesMock'
 import { MeshMock } from './mocks/MeshMock'
+import { MonitorMock } from './mocks/MonitorMock'
 import { TerminalMock } from './mocks/TerminalMock'
-import { Brackets, CroppedShot, Heading, Section } from './ui'
+import { VaultMock } from './mocks/VaultMock'
+import { Brackets, Heading, Section } from './ui'
 
-// 没有登记实机截图的章节，用代码绘制的界面示意图顶上
-const MOCKS: Partial<Record<ChapterKey, ComponentType>> = {
+// 每个章节都用代码复刻的真实界面（样式取自 winssh-pro 源码），不再使用实机截图
+const MOCKS: Record<ChapterKey, ComponentType> = {
   terminal: TerminalMock,
   files: FilesMock,
   desktop: DesktopMock,
+  monitor: MonitorMock,
+  docker: DockerMock,
+  vault: VaultMock,
   assistant: AssistantMock,
   network: MeshMock
 }
@@ -23,12 +28,11 @@ const LETTERS = 'abcdefgh'
 const plateNo = (index: number) => String(index + 1).padStart(2, '0')
 
 export function Features() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
   const [activeKey, setActiveKey] = useState<ChapterKey>(CHAPTERS[0].key)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const activeIndex = CHAPTERS.findIndex((item) => item.key === activeKey)
   const chapter = t.features.chapters[activeKey]
-  const shot = screenshots.chapters[activeKey]?.[lang]
   const Mock = MOCKS[activeKey]
 
   // 图纸索引是一组标签页：方向键在章节之间移动，Home / End 跳到首尾
@@ -125,13 +129,9 @@ export function Features() {
 
             <div className="relative mt-7 flex items-center justify-center border border-rule p-3 sm:min-h-[28rem] sm:p-8">
               <Brackets />
-              {shot ? (
-                <CroppedShot shot={shot} alt={chapter.title} maxHeight={36} />
-              ) : Mock ? (
-                <div className="w-full max-w-[42rem]">
-                  <Mock />
-                </div>
-              ) : null}
+              <div className="w-full max-w-[42rem]">
+                <Mock />
+              </div>
             </div>
 
             <ul className="mt-7 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-3">

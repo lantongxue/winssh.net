@@ -1,42 +1,28 @@
 import { useState } from 'react'
-import { screenshots } from '../content/screenshots'
-import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
+import { WorkspaceMock } from './mocks/WorkspaceMock'
 import { Brackets, FigLabel, Section } from './ui'
 
-// 图钉在总览截图上的位置（占整张图的百分比），顺序与 translations 里的 overview.pins 一一对应。
-// 换截图时要一起核对：每个图钉都落在对应面板的空白处，不压住文字。
+// 图钉在复刻工作台上的位置（占整张图的百分比），顺序与 translations 里的 overview.pins 一一对应。
+// 每个图钉落在对应面板的空白处，不压住文字。
 const PINS = [
-  { x: 11, y: 52 }, // 主机列表
-  { x: 62, y: 50 }, // 终端
-  { x: 86, y: 20.5 }, // 资源监控
-  { x: 98.6, y: 30 }, // 右侧会话侧栏
-  { x: 40, y: 92.5 } // SFTP 双栏
+  { x: 11, y: 26 }, // 主机列表
+  { x: 48, y: 40 }, // 终端
+  { x: 86, y: 20 }, // 资源监控
+  { x: 97.5, y: 30 }, // 右侧会话侧栏
+  { x: 40, y: 88 } // SFTP 双栏
 ]
 
 export function Overview() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
   const [active, setActive] = useState<number | null>(null)
-  const shot = screenshots.overview[lang]
 
   return (
     <Section className="pt-10! sm:pb-14!">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1.5">
-        <FigLabel n="01">{t.overview.fig}</FigLabel>
-        <span className="font-mono text-xs text-ink-dim">
-          {fmt(t.overview.meta, { w: shot.width, h: shot.height })}
-        </span>
-      </div>
+      <FigLabel n="01">{t.overview.fig}</FigLabel>
 
       <div data-block data-block-dir="y" className="relative mt-5">
-        <img
-          src={shot.src}
-          width={shot.width}
-          height={shot.height}
-          alt={t.overview.alt}
-          fetchPriority="high"
-          className="block h-auto w-full border border-rule-strong"
-        />
+        <WorkspaceMock state="terminal" label={t.overview.alt} />
         <Brackets />
         {PINS.map((pin, index) => (
           <span

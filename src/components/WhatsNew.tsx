@@ -1,8 +1,9 @@
 import type { ReactNode } from 'react'
 import { SCHEMES } from '../content/schemes'
-import { screenshots } from '../content/screenshots'
 import { fmt } from '../i18n/translations'
 import { useLanguage } from '../i18n/LanguageContext'
+import { WorkspaceMock } from './mocks/WorkspaceMock'
+import { VaultWindow } from './mocks/winssh/Vault'
 import { Brackets, FigLabel, Heading, Section } from './ui'
 
 function Rows({ rows, labelWidth }: { rows: { label: string; value: string }[]; labelWidth: string }) {
@@ -46,8 +47,6 @@ function Plate({
 
 export function WhatsNew() {
   const { t, lang } = useLanguage()
-  const docker = screenshots.whatsNew.docker[lang]
-  const vault = screenshots.whatsNew.vault[lang]
 
   return (
     <Section id="new" flush>
@@ -61,14 +60,7 @@ export function WhatsNew() {
           <Rows rows={t.whatsNew.rows} labelWidth="w-[5.25rem]" />
         </div>
         <div data-block data-block-dir="y" className="relative min-w-0 flex-[7_1_32rem]">
-          <img
-            src={docker.src}
-            width={docker.width}
-            height={docker.height}
-            alt={t.whatsNew.dockerAlt}
-            loading="lazy"
-            className="block h-auto w-full border border-rule-strong"
-          />
+          <WorkspaceMock state="docker" label={t.whatsNew.dockerAlt} />
           <Brackets corners={['tl', 'br']} />
         </div>
       </div>
@@ -76,15 +68,10 @@ export function WhatsNew() {
       <div className="-mx-5 mt-14 grid gap-px border-y border-rule bg-rule sm:-mx-8 sm:mt-16 md:grid-cols-3">
         <Plate label="PLATE A" title={t.whatsNew.vault.title} desc={t.whatsNew.vault.desc}>
           {/* 保险箱窗口只露出左上角：分类栏和第一张凭据卡片 */}
-          <div className="relative h-[150px] overflow-hidden border border-rule-strong">
-            <img
-              src={vault.src}
-              width={vault.width}
-              height={vault.height}
-              alt={t.whatsNew.vault.alt}
-              loading="lazy"
-              className="absolute left-0 top-0 h-auto w-[820px] max-w-none"
-            />
+          <div className="relative h-[150px] overflow-hidden border border-rule-strong" role="img" aria-label={t.whatsNew.vault.alt}>
+            <div aria-hidden className="absolute left-0 top-0 h-[720px] w-[820px]">
+              <VaultWindow lang={lang} />
+            </div>
           </div>
         </Plate>
 
